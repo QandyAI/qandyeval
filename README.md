@@ -166,17 +166,19 @@ every model (for Qwen 3.8 27B's second run they differ on one core memo, which m
 | [samples/](samples/): ten example items with answers, from the non-test split | The hard and expert cases |
 | [docs/](docs/): the exact solver and judge prompts | Solver transcripts and judge verdicts |
 | [runners/](runners/): the agent loop used for models behind an OpenAI-compatible API | The grading harness |
-| [citation/](citation/): a pilot citation track beside the benchmark: its description, its grader and twelve sample items with answers | The citation track's test items, keys and generators |
+| [citation/](citation/): a pilot citation track beside the benchmark: its description, its grader and twenty sample items with answers | The citation track's test items, keys and generators, its law library and its page images |
 
 The test items stay private so that they do not end up in training data. If you build models for financial work and
 want yours evaluated, write to hello@qandy.ai.
 
 ## Citation track (pilot)
 
-A pilot beside the benchmark asks a second thing of a model: to support its answer with citations to the sources it
-was given, a policy or sections of law, with the clause number and a word-for-word quote. It is graded by code: the
-answer must be right, every citation real, every deciding clause cited and nothing else cited. It is not part of the
-scores above. See [citation/](citation/).
+A pilot beside the benchmark asks a second thing of a model: to support its answer with citations, each with the
+clause or section number and a word-for-word quote. In most items the sources are printed in the prompt: a policy,
+sections of law, a household's file, a set of offers. Three further sets print none: the law cited from memory, the
+law found in a library with a keyword search tool, and a policy that comes as scanned pages. It is graded by code:
+the answer must be right, every citation real, every deciding clause cited and nothing else cited. It is not part of
+the scores above. See [citation/](citation/).
 
 ## Roadmap
 

@@ -11,13 +11,13 @@ An item is passed when four things hold. No judge is involved.
 
     answer    the answer fields are right
     real      every citation names a source and a clause that exist, and its quote stands word for word in that clause
-              (case, spacing and the form of quotation marks and dashes do not count; at least 20 characters, 8 in
+              (case, spacing, quotation marks and the form of dashes do not count; at least 20 characters, 8 in
               Chinese, Japanese or Korean, or one whole line of the clause)
     deciding  every clause the answer rests on is cited (one clause of each group in the key's `must_cite`)
     precise   nothing else is cited: no clause without bearing, no replaced or not yet effective text, no near miss
 
 Where the sources do not answer the question (`not_in_sources`), the item is passed only when the model says so and
-cites nothing.
+cites nothing. Where the right answer finds nothing (`nothing_to_cite`), every citation is one too many.
 
     python3 grade_cited.py --items citation_samples.jsonl --answers answers.jsonl
 
@@ -34,9 +34,11 @@ import unicodedata
 
 MIN_QUOTE, MIN_QUOTE_CJK, MAX_CITATIONS = 20, 8, 8
 _TRANS = str.maketrans({
-    "‘": "'", "’": "'", "‚": "'", "‛": "'", "′": "'",
-    "“": '"', "”": '"', "„": '"', "‟": '"', "«": '"', "»": '"', "″": '"',
-    "「": '"', "」": '"', "『": '"', "』": '"',
+    # quotation marks do not count, in any form and whether they are there or not: a clause's own words quoted
+    # without the marks around a defined term are that clause's words
+    "'": None, '"': None, "‘": None, "’": None, "‚": None, "‛": None, "′": None,
+    "“": None, "”": None, "„": None, "‟": None, "«": None, "»": None, "″": None,
+    "「": None, "」": None, "『": None, "』": None,
     "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "―": "-", "−": "-",
     "­": None, "​": None, "‌": None, "‍": None, "﻿": None,
 })
@@ -47,7 +49,7 @@ _FINER = re.compile(r"(?:\([^()]*\)|(?:halbsatz|satz|hs|s|nr|alt|var)[.]?\d+[a-z
 
 
 def squash(text):
-    """The text as it is compared: one form for letters, quotes and dashes, lower case, no spaces at all."""
+    """The text as it is compared: one form for letters and dashes, no quotation marks, lower case, no spaces at all."""
     s = unicodedata.normalize("NFKC", str(text if text is not None else "")).translate(_TRANS).casefold()
     return re.sub(r"\s+", "", s)
 
@@ -150,6 +152,9 @@ def _field_ok(expected, got, spec, missing):
     if kind == "locators":
         got = got if isinstance(got, list) else ([] if got in (None, "") else [got])
         return {norm_locator(x) for x in got} == {norm_locator(x) for x in expected}
+    if kind == "set":
+        got = got if isinstance(got, list) else ([got] if got else [])
+        return not missing and {_label(x) for x in got} == {_label(x) for x in expected}
     if kind == "number" or (kind is None and isinstance(expected, (int, float)) and not isinstance(expected, bool)):
         if missing or got in (None, ""):
             return float(expected) == 0.0
@@ -204,6 +209,8 @@ def grade(item, key, response):
         "precise": bool(citations) and not any(r.get("role", "").startswith(("distractor", "no_bearing")) for r in rows)
         and len(citations) <= cfg.get("max_citations", MAX_CITATIONS),
     }
+    if exp.get("nothing_to_cite"):  # the right answer finds nothing: every citation is one too many
+        parts["real"] = parts["deciding"] = parts["precise"] = not citations
     return {"passed": all(parts.values()), "score": sum(parts.values()) / 4, "components": parts, "answer_fields": fields,
             "citations": rows}
 
