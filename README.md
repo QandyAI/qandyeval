@@ -166,7 +166,7 @@ every model (for Qwen 3.8 27B's second run they differ on one core memo, which m
 | [samples/](samples/): ten example items with answers, from the non-test split | The hard and expert cases |
 | [docs/](docs/): the exact solver and judge prompts | Solver transcripts and judge verdicts |
 | [runners/](runners/): the agent loop used for models behind an OpenAI-compatible API | The grading harness |
-| [citation/](citation/): a pilot citation track beside the benchmark: its description, its grader and twenty sample items with answers | The citation track's test items, keys and generators, its law library and its page images |
+| [citation/](citation/): a pilot citation track beside the benchmark: its description, its grader and twenty-two sample items with answers | The citation track's test items, keys and generators, its law library and its page images |
 
 The test items stay private so that they do not end up in training data. If you build models for financial work and
 want yours evaluated, write to hello@qandy.ai.

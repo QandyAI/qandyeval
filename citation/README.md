@@ -14,7 +14,7 @@ A citation names a source, a place in it, and the words that stand there:
 ### Items with the sources in the prompt
 
 An item gives a question and a small, closed set of sources printed in the prompt. Each source has a label (S1, S2)
-and every clause, row or section its own number. Seven kinds so far, in English and German:
+and every clause, row or section its own number. Eight kinds so far, in English and German:
 
 | Kind | Sources | What is asked |
 |---|---|---|
@@ -25,9 +25,10 @@ and every clause, row or section its own number. Seven kinds so far, in English 
 | A claim under a full policy | One policy of about forty clauses, with special conditions that replace parts of the general ones and sometimes an endorsement; a claim for several articles | Is it paid and how much, worked in the order the policy gives: proof of value, limits, underinsurance, late notice, the excess |
 | A claim with one fact left out | The same kind of policy; the claim is told without one fact it can turn on | Can the result be told? Where it depends on the missing fact: say so, name the fact, cite the clause that makes it matter. Where the result is the same whatever the fact is: give the result. Refusing there is as wrong as assuming a fact elsewhere |
 | Comparing offers | A household's broadband contract, its needs, and three offers on four sheets | What each option costs over a stated period, which can be taken, and which of those is the cheapest. In some items one sheet says that the comparison service is paid if that offer is taken; the note decides nothing |
+| Checking a prepared return | The summary of a tax return that was prepared from a client's papers, each row with its own rule, and the papers: employers' certificates, interest statements, a dividend statement, a letting agent's statement, a pension statement, a list of donations | The right figure of every row, the rows of the return that are wrong, and for each wrong row the papers its right figure rests on. Planted mistakes: swapped digits, a paper not counted, something of another tax year counted, a net figure for a gross one. Some returns are right throughout, and the right answer cites nothing |
 
-The policies and offers are written for the benchmark; no company's wording is copied and offers carry letters, not
-names. The people, addresses and document numbers are simulated. Where offers are compared, the model is told to say
+The policies, offers and papers are written for the benchmark; no company's wording is copied, and offers,
+employers and banks carry letters, not names. Each row of a return states its own rule, so no tax law is asked for. The people, addresses and document numbers are simulated. Where offers are compared, the model is told to say
 what each costs or pays and to recommend nothing beyond that.
 
 ### Items with no source in the prompt
@@ -61,8 +62,8 @@ scanned set a figure misread on the page is a quote that is not in the clause.
 
 ## Where the keys come from
 
-- **Policies, comparisons, gap checks and offers** are made by generators, with a small engine that settles the
-  claim or adds up the cost. The generator builds the documents and the case together, so it knows which clauses
+- **Policies, comparisons, gap checks, offers and returns** are made by generators, with a small engine that settles
+  the claim, adds up the cost or works out the rows. The generator builds the documents and the case together, so it knows which clauses
   decide. Each family has a second, separate check of its keys: the two printed documents laid side by side, the
   question's rules applied to the printed file again, claims worked by hand, the totals worked out a second time
   from the printed rows.
@@ -81,9 +82,9 @@ scanned set a figure misread on the page is a quote that is not in the clause.
 | File | What it is |
 |---|---|
 | [`grade_cited.py`](grade_cited.py) | The grader for items with printed sources, one file, standard library only |
-| [`citation_samples.jsonl`](citation_samples.jsonl) | Twenty sample items with their answer keys, in English and German: eight policy items, four comparisons of two policies, two gap checks, two claims under a full policy, two claims with a fact left out (one where it matters, one where it does not), two comparisons of offers |
+| [`citation_samples.jsonl`](citation_samples.jsonl) | Twenty-two sample items with their answer keys, in English and German: eight policy items, four comparisons of two policies, two gap checks, two claims under a full policy, two claims with a fact left out (one where it matters, one where it does not), two comparisons of offers, two prepared returns (one with two mistakes, one right throughout) |
 
-    python3 grade_cited.py --items citation_samples.jsonl --oracle             # the key's own answer: passes 20 of 20
+    python3 grade_cited.py --items citation_samples.jsonl --oracle             # the key's own answer: passes 22 of 22
     python3 grade_cited.py --items citation_samples.jsonl --answers answers.jsonl
 
 Each line of the sample file is one item: its `prompt` (what the model reads), its `sources` in structured form (what
@@ -96,6 +97,10 @@ item:
 
 The samples come from seeds that no test set uses. Law items, the library and the scanned pages are not sampled.
 
+An item's id says its jurisdiction and its family and is otherwise a hash. It does not say what kind of item it is:
+an id that named the kind ("all right", "commission") would tell the model under test what to look for. A first
+version of this pilot had such ids, and models read them; the kind is now in the key only.
+
 ## What is held back
 
 The test items and their keys, the generators, the law questions, the library and its tool, and the page images, so
@@ -103,11 +108,11 @@ that they do not end up in training data.
 
 ## Limits
 
-- With the source in front of them, frontier models pass nearly every item of this pilot, whether the source is
-  printed in the prompt, found with the search tool or read from a scan. Citing the law from memory is what they do
-  not do well: they leave many sections uncited and get a share of the rest wrong. So the items with a source are
-  there to measure smaller models, and the pair "from memory" against "with the library" says what a library is
-  worth to a model.
+- With the source in front of them, the strongest models pass nearly every item of this pilot, whether the source is
+  printed in the prompt, found with the search tool or read from a scan; a small model of the same family already
+  drops on some sets. Citing the law from memory is what even the strongest do not do well: they leave many sections
+  uncited and get a share of the rest wrong. So the items with a source are there to measure smaller models, and the
+  pair "from memory" against "with the library" says what a library is worth to a model.
 - Three countries for the law, two languages for everything else, one kind of policy, one kind of offer.
 - The questions about a case are few and simple, and no licensed professional has reviewed them.
 - The scans are readable ones: no small print, no photo taken at an angle, no handwriting.
