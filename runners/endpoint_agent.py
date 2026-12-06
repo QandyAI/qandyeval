@@ -26,8 +26,24 @@ The loop keeps the model informed of its own limits, in words that say nothing a
 start, then a line in a tool result every 10 steps and at 70% and 90% of the limit); with --max-images, that only so
 many page images stay in view, which pages left view, and that what is needed from a page is to be written into
 work/notes.md before another page is viewed; and when a reply reached the token limit in the middle of a tool call,
-that the call was dropped and that long files are written in parts (at most 3 such recoveries a shard). Every request
-carries `temperature` (--temperature, default 0), `seed` when --seed is given, and the fields of --extra-json.
+that the call was dropped and that long files are written in parts (at most 3 such recoveries a shard).
+
+The loop guard (2026-11-18; --no-guard leaves it out, to run a shard as before). Also in words that say nothing about
+any item's content:
+- repeats: a call that fails (refused by the runner, a tool that exits with an error, a simulated system that answers
+  with HTTP 400 or above) and is made again with the same arguments gets the same result. The third time, the result
+  ends with a line that says so and names an item that has not been started; the tenth time the shard is ended
+  (`ended`: "stopped: the same failing call 10 times"). Ten replies in a row that neither call a tool nor finish end
+  the shard too.
+- sign-in: the system prompt of a shard with simulated systems says to list a tool's commands before the first request
+  to a system (the tool run with no command prints them, with the body each action takes), and the first time a system
+  answers 401, 403 or 423 the result ends with the same advice and the warning that wrong sign-ins lock an account.
+- steps by item: the system prompt gives the number of items; a line tells the model when one item has taken one and
+  a half times its even share of the steps while other items are not started, and names those.
+Which item a step belongs to is read from the step's tool calls: the item's id, a file only that item lists, or an
+address only that item has. A step that names no item counts for the item of the step before.
+
+Every request carries `temperature` (--temperature, default 0), `seed` when --seed is given, and the fields of --extra-json.
 
 Shards that hold only text items are left to runners/endpoint_text.py. A shard that already has answers/notes.md is
 skipped (so an interrupted run can be started again; delete the shard's answers/ and work/ to redo it). Every step is
@@ -93,6 +109,17 @@ STEPS_NOTE = """
 Steps: you have at most {max_steps} steps for the whole folder. One step is one reply of yours, with all the tool calls
 in it. From time to time a tool result ends with a line that says how many steps are used and how many are left."""
 
+ITEMS_NOTE = """ The folder has {items} items and the steps are for all of them together: about {share} steps an item if they were
+spread evenly. Do not let one item use up the steps of the others; when an item will not come right, write what you have
+for it and go on."""
+
+SYSTEMS_NOTE = """
+
+Simulated systems: before your first request to a system, run its tool with no command (run_tool with the tool's file
+name and no arguments): it lists the commands and the JSON body each action takes, the sign-in among them. When a system
+refuses a request, read what it answers and change the request: the same request sent again gets the same refusal, and
+repeated wrong sign-ins lock the account."""
+
 IMAGES_NOTE = """
 
 Page images: at most {cap} page images stay in view at a time: when a newer image comes in, the oldest leave view, and
@@ -108,6 +135,7 @@ library. Use run_program for that. It runs the program that is your answer for t
 folder and write under `work/`, and nothing else. It is the only code there is, and it is for that program alone:
 every other figure you work out yourself."""
 
+CUT_END = 600  # a reply cut by length: how many characters of its end the step log keeps, beside the head it kept before
 MAX_CUT_RECOVERIES = 3  # a shard: how often a tool call cut at the token limit is dropped and the model told to write in parts
 CUT_AT_LIMIT = ("Your last reply reached the token limit of one reply ({max_tokens} tokens) in the middle of a tool call ({what}), so that "
                 "call was dropped: nothing of it was written or run.")
@@ -119,10 +147,13 @@ CUT_HOW = (" Make it again in smaller parts. A long file must be written in part
            "(for example one line of answers/answers.jsonl in one call).")
 
 
-def system_prompt(max_steps, max_images=None, program=False):
+def system_prompt(max_steps, max_images=None, program=False, items=0, systems=False):
     """The system prompt of a shard: the rules, the step limit, and what holds only for this run of this shard (an image
-    limit, a program that may be run)."""
-    return (SYSTEM + STEPS_NOTE.format(max_steps=max_steps) + (IMAGES_NOTE.format(cap=max_images) if max_images else "")
+    limit, a program that may be run). items, systems: with the loop guard, the number of items (for the steps an item
+    may fairly take) and whether the folder has simulated systems."""
+    return (SYSTEM + STEPS_NOTE.format(max_steps=max_steps)
+            + (ITEMS_NOTE.format(items=items, share=even_share(max_steps, items)) if items > 1 else "")
+            + (SYSTEMS_NOTE if systems else "") + (IMAGES_NOTE.format(cap=max_images) if max_images else "")
             + (PROGRAM_NOTE if program else ""))
 
 
@@ -156,6 +187,138 @@ def budget_kind(step, max_steps):
     if step == math.ceil(0.7 * max_steps):
         return 2
     return 1 if step % 10 == 0 else 0
+
+
+# ------------------------------------------------------------------------------------------------ the loop guard
+REPEAT_NOTE_AT = 3    # the same failing call with the same result for the n-th time: the model is told
+REPEAT_END_AT = 10    # ... for the n-th time: the shard ends
+IDLE_END_AT = 10      # replies in a row that neither call a tool nor finish: the shard ends
+SHARE_NOTE_AT = 1.5   # an item at this many times its even share of the steps, while other items are not started
+SYSTEM_TOOLS = ("app_tool.py", "ledger_tool.py", "workspace_tool.py")
+SYSTEM_STATUS = re.compile(r"\bHTTP ([45]\d\d)\b|\"(?:http_)?status\": ([45]\d\d)\b")
+SIGN_IN_STATUS = {"401", "403", "423"}
+
+
+def even_share(max_steps, items):
+    """The steps one item gets when the shard's steps are spread evenly over its items (5 at the least)."""
+    return max(5, math.ceil(max_steps / max(items, 1)))
+
+
+def item_marks(items):
+    """{item id: the strings that show a tool call belongs to that item and to no other}: its id, the files only it
+    lists and the addresses only it has."""
+    found = {}
+    for item in items:
+        marks = {str(item.get("id"))}
+        marks |= {a for a in item.get("attachments") or [] if isinstance(a, str)}
+        stack = [item.get("env")]
+        while stack:
+            v = stack.pop()
+            if isinstance(v, dict):
+                stack += list(v.values())
+            elif isinstance(v, list):
+                stack += v
+            elif isinstance(v, str) and len(v) >= 8:
+                marks.add(v)
+        found[str(item.get("id"))] = {m for m in marks if len(m) >= 4}
+    count = {}
+    for marks in found.values():
+        for m in marks:
+            count[m] = count.get(m, 0) + 1
+    return {i: sorted((m for m in marks if count[m] == 1), key=len, reverse=True) for i, marks in found.items()}
+
+
+class Guard:
+    """What the loop tells the model about its own repetitions and about how its steps are spread over the items (see
+    the top of the file). It reads tool calls and results; it knows nothing of any answer."""
+
+    def __init__(self, items, max_steps):
+        self.ids = [str(i.get("id")) for i in items]
+        self.marks = item_marks(items)
+        self.share = even_share(max_steps, len(items))
+        self.max_steps = max_steps
+        self.steps = {i: 0 for i in self.ids}   # steps counted for each item
+        self.current = None                      # the item of the latest step that named one
+        self.noted = {}                          # item -> its step count at the last line about its share
+        self.failed = {}                         # (tool, arguments, result) of a failing call -> times seen
+        self.sign_in_told = set()                # tools whose sign-in advice was given
+        self.idle = 0                            # replies in a row with no tool call and no end
+        self.end = None                          # why the shard must end now
+
+    def item_of(self, text):
+        """The item a tool call belongs to: the one with the longest mark in the call's arguments."""
+        best, size = None, 0
+        for item in self.ids:
+            for mark in self.marks.get(item, ()):
+                if len(mark) > size and mark in text:
+                    best, size = item, len(mark)
+                    break  # the marks of an item are sorted longest first
+        return best
+
+    def not_started(self):
+        return [i for i in self.ids if not self.steps[i]]
+
+    def next_item(self):
+        rest = [i for i in self.not_started() if i != self.current]
+        return rest[0] if rest else None
+
+    @staticmethod
+    def failing(name, result, exit_code=None):
+        if result.startswith(("refused:", "the tool failed:", "the tool did not finish")):
+            return True
+        if name == "run_tool":
+            return bool(exit_code) or bool(SYSTEM_STATUS.search(result[:4000]))
+        return False
+
+    def call(self, name, arguments, result, exit_code=None, tool=None):
+        """A line to put at the end of this call's result, or None. Sets self.end when the shard must stop."""
+        notes = []
+        if self.failing(name, result, exit_code):
+            key = hashlib.sha256(f"{name}\n{arguments}\n{result}".encode("utf-8")).hexdigest()
+            n = self.failed[key] = self.failed.get(key, 0) + 1
+            if n >= REPEAT_END_AT:
+                self.end = f"stopped: the same failing call {n} times"
+            if n == REPEAT_NOTE_AT or (n > REPEAT_NOTE_AT and n % REPEAT_NOTE_AT == 0):
+                go = self.next_item()
+                notes.append(f"[This call has now failed {n} times with the same arguments and the same result. Sending it again cannot "
+                             "change the result. Change the call (a tool run with no command lists its commands and the body each action "
+                             "takes), or write what you have for this item and go on"
+                             + (f" with item {go}, which has not been started." if go else " with the next item.")
+                             + f" After {REPEAT_END_AT} such repeats the work on this folder ends.]")
+            status = SYSTEM_STATUS.search(result[:4000]) if name == "run_tool" else None
+            code = (status.group(1) or status.group(2)) if status else None
+            if code in SIGN_IN_STATUS and tool not in self.sign_in_told:
+                self.sign_in_told.add(tool)
+                notes.append(f"[The system answered {code}: it did not accept the sign-in or the session. Before another try, run this tool "
+                             "with no command to see the body the sign-in takes, and read the system's own start page again. Repeated "
+                             "wrong sign-ins lock the account, and a locked account stays locked.]")
+        return "\n\n".join(notes) or None
+
+    def step(self, step, call_texts):
+        """Count this step for an item; a line about the item's share of the steps when it is due, else None."""
+        self.idle = 0
+        named = [i for i in (self.item_of(t) for t in call_texts) if i]
+        if named:
+            self.current = named[-1]
+        if self.current is None:
+            return None
+        self.steps[self.current] += 1
+        used, waiting = self.steps[self.current], [i for i in self.not_started()]
+        last = self.noted.get(self.current)
+        due = used >= math.ceil(SHARE_NOTE_AT * self.share) if last is None else used >= last + self.share
+        if not due or not waiting or len(self.ids) < 2:
+            return None
+        self.noted[self.current] = used
+        shown = ", ".join(waiting[:6]) + (f" and {len(waiting) - 6} more" if len(waiting) > 6 else "")
+        return (f"[steps by item: about {used} of the {step} steps used so far went to item {self.current}; an even share is "
+                f"{self.share}. Not started yet: {shown}. {self.max_steps - step} steps are left for the whole folder. Write what you "
+                f"have for {self.current} now and go on with {waiting[0]}.]")
+
+    def no_call(self):
+        """A reply that neither called a tool nor ended the shard."""
+        self.idle += 1
+        if self.idle >= IDLE_END_AT:
+            self.end = f"stopped: {self.idle} replies in a row without a tool call"
 
 
 def _fn(name, description, properties, required):
@@ -365,6 +528,7 @@ class Shard:
         self.dir = Path(folder).resolve()
         self.box = box
         self.code_items = code_items(self.dir) if box else set()  # the items run_program may be used for; empty: no such tool
+        self.last_tool = self.last_exit = None  # the kit tool of the latest run_tool call and its exit code (loop guard)
 
     def path(self, rel, writable=False):
         if not isinstance(rel, str) or not rel.strip():
@@ -459,10 +623,12 @@ class Shard:
             elif ("/" in a or a.startswith("..")) and not a.lstrip().startswith(("{", "[")):
                 self.path(a)  # a path argument must stay inside the folder
         head = ["uv", "run", "--quiet", "--with", "pypdf", "python3"] if tool in NEEDS_PYPDF else ["python3"]
+        self.last_tool, self.last_exit = tool, None  # for the loop guard: which tool ran and how it ended
         try:
             out = subprocess.run(head + [f"tools/{tool}"] + args, cwd=self.dir, capture_output=True, text=True, timeout=300)
         except subprocess.TimeoutExpired:
             return "the tool did not finish within 300 seconds"
+        self.last_exit = out.returncode
         text = (out.stdout or "") + (("\n[stderr]\n" + out.stderr) if out.stderr.strip() else "")
         if len(text) > 40000:
             text = text[:40000] + f"\n... ({len(text) - 40000} more characters: ask for one part with the tool's own options)"
@@ -531,6 +697,23 @@ class Shard:
         return f"{'added to' if append else 'written'} {path} ({target.stat().st_size} bytes now)"
 
 
+def ends(text, head):
+    """(the first `head` characters of text, its last CUT_END characters where the head does not reach them)."""
+    return text[:head], (text[-CUT_END:] if len(text) > head else "")
+
+
+def cut_by_length_record(reply, max_tokens):
+    """What the step log keeps of a reply cut by length besides its first characters, or None when it was not cut:
+    the length of its text and reasoning and their last characters. Where the model stopped is at the end, and the head
+    alone did not show it (asked 2026-12-01). A reply counts as cut by the same test the dropping of broken calls uses."""
+    usage = reply.get("usage") or {}
+    if not (reply.get("finish_reason") == "length" or (usage.get("completion_tokens") or 0) >= max_tokens):
+        return None
+    start, end = reply.get("reasoning_ends") or ("", "")
+    return {"text_chars": len(reply["content"]), "text_end": ends(reply["content"], 2000)[1],
+            "reasoning_chars": reply.get("reasoning_chars") or 0, "reasoning_start": start, "reasoning_end": end}
+
+
 def chat(base, token, body, timeout=1800, tries=12):
     """A streamed chat completion, put together: {content, tool_calls, finish_reason, usage}."""
     body = dict(body, stream=True, stream_options={"include_usage": True})
@@ -541,7 +724,7 @@ def chat(base, token, body, timeout=1800, tries=12):
             req.add_header("Authorization", "Bearer " + token)
             req.add_header("Content-Type", "application/json")
             req.add_header("Accept", "text/event-stream")
-            text, calls, finish, usage, provider, thought = [], {}, None, None, None, 0
+            text, calls, finish, usage, provider, thought = [], {}, None, None, None, []
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 for raw in resp:
                     line = raw.decode("utf-8", "replace").strip()
@@ -557,8 +740,9 @@ def chat(base, token, body, timeout=1800, tries=12):
                         delta = choice.get("delta") or {}
                         if delta.get("content"):
                             text.append(delta["content"])
-                        piece = delta.get("reasoning_content") or delta.get("reasoning")  # reasoning sent beside the reply: counted, not kept
-                        thought += len(piece) if isinstance(piece, str) else 0
+                        piece = delta.get("reasoning_content") or delta.get("reasoning")  # reasoning sent beside the reply: counted, and only its ends kept
+                        if isinstance(piece, str):
+                            thought.append(piece)
                         for call in delta.get("tool_calls") or []:
                             slot = calls.setdefault(call.get("index", 0), {"id": None, "name": "", "arguments": ""})
                             slot["id"] = call.get("id") or slot["id"]
@@ -568,8 +752,9 @@ def chat(base, token, body, timeout=1800, tries=12):
                         finish = choice.get("finish_reason") or finish
             if finish is None and not text and not calls:
                 raise RuntimeError("the stream ended with nothing in it")
+            thought = "".join(thought)
             return {"content": "".join(text), "tool_calls": [calls[k] for k in sorted(calls)], "finish_reason": finish, "usage": usage,
-                    "provider": provider, "reasoning_chars": thought}
+                    "provider": provider, "reasoning_chars": len(thought), "reasoning_ends": ends(thought, CUT_END)}
         except urllib.error.HTTPError as e:
             detail = f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}"
             retry = e.code == 429 or e.code >= 500  # 530: the tunnel lost its origin for a while
@@ -667,17 +852,26 @@ def say(messages, text):
         messages.append({"role": "user", "content": text})
 
 
-def solve(shard_dir, base, token, model, log_dir, max_steps, max_tokens, window, extra=None, max_images=None, box=None):
+def solve(shard_dir, base, token, model, log_dir, max_steps, max_tokens, window, extra=None, max_images=None, box=None, guard=True):
     shard = Shard(shard_dir, box)
     name = shard.dir.name
     log = open(Path(log_dir) / f"{name}.steps.jsonl", "a", encoding="utf-8")
     tools = TOOLS + ([RUN_PROGRAM] if shard.code_items else [])
-    messages = [{"role": "system", "content": system_prompt(max_steps, max_images, bool(shard.code_items))},
+    g = None
+    if guard:
+        try:
+            rows = [json.loads(l) for l in (shard.dir / "items.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        except (OSError, json.JSONDecodeError):
+            rows = []
+        g = Guard([r for r in rows if isinstance(r, dict)], max_steps)
+    systems = bool(g) and any((shard.dir / "tools" / t).is_file() for t in SYSTEM_TOOLS)
+    messages = [{"role": "system", "content": system_prompt(max_steps, max_images, bool(shard.code_items),
+                                                            items=len(g.ids) if g else 0, systems=systems)},
                 {"role": "user", "content": "Begin. The task folder holds:\n" + shard.list_files(".")[:6000]
                  + "\n\nStart by calling read_file with path README.md. You know nothing about the task until you have read "
                    "README.md, items.jsonl and the documents of each item, so do not answer before that."}]
     totals = {"shard": name, "steps": 0, "prompt_tokens": 0, "completion_tokens": 0, "tool_calls": 0, "refused": 0, "nudges": 0,
-              "cut_recoveries": 0, "ended": None}
+              "cut_recoveries": 0, "guard": bool(g), "guard_notes": 0, "ended": None}
     force = True  # the first turn must be a tool call (if the endpoint takes tool_choice)
     shown = {}  # id of a message with images -> the pages they show, for the notice when they leave view
     due = 0  # the step-budget line that waits for a tool result to end (budget_kind)
@@ -719,10 +913,18 @@ def solve(shard_dir, base, token, model, log_dir, max_steps, max_tokens, window,
         record = {"step": step, "usage": usage, "provider": reply.get("provider"), "finish_reason": reply["finish_reason"], "calls": [], "text": reply["content"][:2000]}
         if reply.get("reasoning_chars"):
             record["reasoning_chars"] = reply["reasoning_chars"]
+        cut_reply = cut_by_length_record(reply, max_tokens)
+        if cut_reply:
+            record["cut_by_length"] = cut_reply
         if not reply["tool_calls"]:
             log.write(json.dumps(record, ensure_ascii=False) + "\n")
             if reply["finish_reason"] == "length" and not reply["content"].strip():
                 messages.append({"role": "user", "content": "Your last turn ran out of room before you wrote anything. Go on in smaller steps."})
+                if g:
+                    g.no_call()
+                    if g.end:
+                        totals["ended"] = g.end
+                        break
                 continue
             # nothing said in a reply is graded: when the work is not there yet, say so (at most three times) and go on
             if not (shard.dir / "answers" / "notes.md").exists() and totals["nudges"] < 3:
@@ -761,6 +963,7 @@ def solve(shard_dir, base, token, model, log_dir, max_steps, max_tokens, window,
                 record["calls"].append({"name": call["name"], "arguments": call["arguments"][:1500], "result_chars": 0,
                                         "result_start": "dropped: the reply reached the token limit inside this call", "dropped": True})
                 continue
+            shard.last_tool = shard.last_exit = None
             try:
                 a = json.loads(call["arguments"] or "{}")
                 if not isinstance(a, dict):
@@ -802,12 +1005,26 @@ def solve(shard_dir, base, token, model, log_dir, max_steps, max_tokens, window,
                 result = f"the tool failed: {type(e).__name__}: {e}"
             totals["tool_calls"] += 1
             record["calls"].append({"name": call["name"], "arguments": call["arguments"][:1500], "result_chars": len(result), "result_start": result[:300]})
+            if g:  # the same failing call again, or a system that did not accept the sign-in
+                ran = call["name"] == "run_tool"
+                note = g.call(call["name"], call["arguments"], result, shard.last_exit if ran else None, shard.last_tool if ran else None)
+                if note:
+                    result += "\n\n" + note
+                    record["calls"][-1]["guard"] = note
+                    totals["guard_notes"] += 1
             last_result = {"role": "tool", "tool_call_id": call_id, "content": result}
             messages.append(last_result)
         if due and last_result is not None:  # the step budget, at the end of this step's last tool result
             record["budget_line"] = budget_line(step, max_steps, due)
             last_result["content"] += "\n\n" + record["budget_line"]
             due = 0
+        if g:  # which item this step went to, and a line when one item takes the steps of the others
+            line = g.step(step, [c["arguments"] for c, i in calls if i not in cut])
+            record["item"] = g.current
+            if line and last_result is not None:
+                last_result["content"] += "\n\n" + line
+                record["share_line"] = line
+                totals["guard_notes"] += 1
         if images and max_images:  # several viewing calls in one step: keep the first ones that fit
             kept, n = [], 0
             for b in images:
@@ -836,13 +1053,22 @@ def solve(shard_dir, base, token, model, log_dir, max_steps, max_tokens, window,
         rest = {i for i in broken if i not in cut}  # broken calls that stay in the conversation, with {} as arguments
         if rest:
             suspect = (turn, rest, [c for c, i in calls if i in rest])
+        if cut_reply:  # the end of each call's arguments that the first 1,500 characters do not hold (one record a call, in order)
+            for logged, (c, _) in zip(record["calls"], calls):
+                if len(c["arguments"]) > 1500:
+                    logged["arguments_chars"], logged["arguments_end"] = len(c["arguments"]), c["arguments"][-CUT_END:]
         log.write(json.dumps(record, ensure_ascii=False) + "\n")
         log.flush()
+        if g and g.end:
+            totals["ended"] = g.end
+            break
         if (usage.get("prompt_tokens") or 0) > window:
             trim(messages, shown=shown, cap=max_images)
     else:
         totals["ended"] = f"stopped after {max_steps} steps"
     totals["seconds"] = round(time.time() - started)
+    if g:
+        totals["steps_by_item"] = dict(g.steps)
     log.write(json.dumps({"summary": totals}, ensure_ascii=False) + "\n")
     log.close()
     return totals
@@ -864,6 +1090,7 @@ def main():
     ap.add_argument("--thinking-budget", type=int, help="cap on reasoning tokens per step, sent as thinking_token_budget (counts toward --max-tokens)")
     ap.add_argument("--no-run-program", action="store_true", help="do not offer run_program, also where a shard's README lets the solver run the program of a code item")
     ap.add_argument("--window", type=int, default=190000, help="prompt tokens above which earlier images and long results are cut")
+    ap.add_argument("--no-guard", action="store_true", help="leave the loop guard out (repeats, sign-in advice, steps by item): the loop as it was before 2026-11-18")
     ap.add_argument("--log")
     args = ap.parse_args()
     env = load_env(args.env_file)
@@ -890,18 +1117,18 @@ def main():
         todo.append(shard)
     print(f"{len(todo)} shards to work with {model}, {args.workers} at a time", flush=True)
     print(f"request fields: {json.dumps(extra, ensure_ascii=False)}; max_tokens {args.max_tokens}; max_steps {args.max_steps}; "
-          f"max_images {args.max_images or 'no limit'}", flush=True)
+          f"max_images {args.max_images or 'no limit'}; loop guard {'off' if args.no_guard else 'on'}", flush=True)
     box, with_code = None, [s.name for s in todo if code_items(s)]
     if with_code:  # shards whose README lets the solver run the program of a code item
         box, why = (None, "--no-run-program") if args.no_run_program else ProgramBox.ready()
         print(f"run_program in {', '.join(with_code)}: " + ("offered (the sandbox self-test passed)" if box else f"not offered: {why}"), flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = [pool.submit(solve, s, base, token, model, log_dir, args.max_steps, args.max_tokens, args.window,
-                               extra, args.max_images, box) for s in todo]
+                               extra, args.max_images, box, not args.no_guard) for s in todo]
         for f in concurrent.futures.as_completed(futures):
             t = f.result()
-            print(json.dumps({k: t[k] for k in ("shard", "steps", "tool_calls", "refused", "nudges", "cut_recoveries", "prompt_tokens",
-                                                "completion_tokens", "seconds", "ended")}), flush=True)
+            print(json.dumps({k: t[k] for k in ("shard", "steps", "tool_calls", "refused", "nudges", "cut_recoveries", "guard_notes",
+                                                "prompt_tokens", "completion_tokens", "seconds", "ended")}), flush=True)
 
 
 if __name__ == "__main__":

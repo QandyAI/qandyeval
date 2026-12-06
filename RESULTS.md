@@ -1,7 +1,8 @@
-# QandyEval results, 17 November 2026
+# QandyEval results, 17 November 2026 (Qwen 4 35B-A3B, 4-bit, added 6 December 2026)
 
 Scores are 0 to 100 on "fully correct". Overall = 0.2 x core + 0.5 x hard + 0.3 x expert. Combined = 0.6 x agentic + 0.4 x text.
-A hard or expert item counts only when it is fully correct in all three runs; the core tier is one run.
+A hard or expert item counts only when it is fully correct in all three runs; the core tier is one run. Qwen 4 35B-A3B
+has one run of each tier (see its section).
 
 The hard and expert tiers below are the rebuilt set: 20 cases (two per domain at each level) and 60 questions, on cases
 and questions no run had seen. They replace the pilot set of the first results (15 November), which are kept at the end
@@ -90,6 +91,48 @@ of this file. Read "Limits of these results" in the [README](README.md) before q
 
 A case counts only when every deliverable is right in all three runs, so a case missed by one field counts as missed.
 
+## Qwen 4 35B-A3B, 4-bit (rebuilt hard and expert tiers, one run)
+
+A 4-bit build (unsloth's UD-Q4_K_XL GGUF) on one RTX 3090 Ti with llama.cpp, thinking off: these are the scores of that
+build, not of the full-precision model. Its hard and expert tiers are **one run**, not three; with three runs a figure
+could only stay the same or fall. Run 4 to 6 December 2026.
+
+### Combined (0.6 x agentic + 0.4 x text)
+
+| Domain | Core | Hard | Expert | Overall |
+|---|---|---|---|---|
+| Personal tax | 14 | 0 | 0 | 3 |
+| Corporate tax & accounting | 18 | 0 | 0 | 4 |
+| Save | 15 | 5 | 0 | 6 |
+| Trading | 36 | 0 | 0 | 7 |
+| Insurance | 29 | 0 | 0 | 6 |
+| **All** | 22 | 1 | 0 | **5** |
+
+### Agentic tasks only
+
+| Domain | Core | Hard | Expert | Overall |
+|---|---|---|---|---|
+| Personal tax | 16 | 0 | 0 | 3 |
+| Corporate tax & accounting | 13 | 0 | 0 | 3 |
+| Save | 0 | 0 | 0 | 0 |
+| Trading | 40 | 0 | 0 | 8 |
+| Insurance | 36 | 0 | 0 | 7 |
+| **All** | 21 | 0 | 0 | **4** |
+
+### Text questions only
+
+| Domain | Core | Hard | Expert | Overall |
+|---|---|---|---|---|
+| Personal tax | 11 | 0 | 0 | 2 |
+| Corporate tax & accounting | 24 | 0 | 0 | 5 |
+| Save | 38 | 12 | 0 | 14 |
+| Trading | 29 | 0 | 0 | 6 |
+| Insurance | 17 | 0 | 0 | 4 |
+| **All** | 23 | 2 | 0 | **6** |
+
+Counts, one run: hard cases right 0 of 10, expert cases 0 of 10, hard questions 1 of 40, expert questions 0 of 20.
+Share of answer fields right (partial credit, not the score): hard cases 28, expert cases 22.
+
 ## Qwen 3.8 27B (core tier, and the pilot hard and expert tiers)
 
 **Not run on the rebuilt hard and expert tiers.** The tables below are its core tier and its result on the pilot hard
@@ -133,6 +176,7 @@ right in all three runs. The first run (15 November: overall 2, core 10) is in t
 
 - Claude Fable 5.2 and Claude Opus 5.5: one blind solver per shard, extra-high reasoning effort; core tier one run (587 sampled items), hard and expert tiers three runs of 25 shards each. All 75 hard and expert transcripts of each model passed the audit.
 - Letters and advice answers: two independent judges with the same prompt (`docs/JUDGE_PROMPT.md`), Claude Fable 5.2 as judge of record and Claude Opus 5.5 as cross-check; both gave identical tier scores for both models on the rebuilt tiers.
+- Qwen 4 35B-A3B, 4-bit: unsloth's UD-Q4_K_XL GGUF with its F16 vision projector, served by llama.cpp's llama-server (build 12973) on one RTX 3090 Ti (24 GB; the experts of 25 of its 40 layers in system memory), driven by the agent loop in `runners/` with its loop guard; thinking off, temperature 0, seed 1; 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply. Core tier one run (4 and 5 December), hard and expert tiers one run (5 and 6 December); a second and third hard and expert run were stopped. Of its 67 core shards 52 finished, 7 stopped at the step limit and 8 were ended by the loop guard; of its 20 case shards 8 finished, 6 stopped at the step limit and 6 were ended by the loop guard. No text reply was cut. Both judges gave identical tier scores.
 - Qwen 3.8 27B (second run, core tier and pilot tiers): hosted OpenAI-compatible API with the agent loop in `runners/`; 120 steps per core shard, 200 per case shard, 16,000 tokens a step, at most 4 page images per request, reasoning off (the service cannot cap it), temperature 0, seeds 1, 2 and 3 for the three hard and expert runs; text questions with the working written in the reply, 6,000 tokens. 18 of its 67 core shards and 8 of its 30 case shards stopped at the step limit (27 of 30 in the first run). The run was paused for 18 hours; the 18 shards it cut off were restarted from clean copies.
 - Qwen 3.8 27B (second run), text replies cut before their answer: 55 of 369 in the core tier (12 at the 6,000-token limit, 41 with the stream ended, most after about 30 minutes, 2 stopped without an answer) and 79 of 180 in the three hard and expert runs (45 at the token limit, 34 with the stream ended). For these the runner asks once for the answer in a short second request; 4 of the 55 core answers were fully right, against 87 of the 314 complete ones.
 - For Qwen 3.8 27B's second run the two judges differ on one core Save memo, which the judge of record did not pass and the second judge did: its core Save score is 20 with the judge of record, as shown, and 23 with the second judge; no tier or overall figure changes.
