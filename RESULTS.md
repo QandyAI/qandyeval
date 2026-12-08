@@ -1,8 +1,8 @@
-# QandyEval results, 17 November 2026 (Qwen 4 35B-A3B, 4-bit, added 6 December 2026)
+# QandyEval results, 17 November 2026 (Qwen 4 35B-A3B, 4-bit, added 6 December 2026; Inkling 2 Mini added 8 December 2026)
 
 Scores are 0 to 100 on "fully correct". Overall = 0.2 x core + 0.5 x hard + 0.3 x expert. Combined = 0.6 x agentic + 0.4 x text.
 A hard or expert item counts only when it is fully correct in all three runs; the core tier is one run. Qwen 4 35B-A3B
-has one run of each tier (see its section).
+and Inkling 2 Mini have one run of each tier (see their sections).
 
 The hard and expert tiers below are the rebuilt set: 20 cases (two per domain at each level) and 60 questions, on cases
 and questions no run had seen. They replace the pilot set of the first results (15 November), which are kept at the end
@@ -133,6 +133,50 @@ could only stay the same or fall. Run 4 to 6 December 2026.
 Counts, one run: hard cases right 0 of 10, expert cases 0 of 10, hard questions 1 of 40, expert questions 0 of 20.
 Share of answer fields right (partial credit, not the score): hard cases 28, expert cases 22.
 
+## Inkling 2 Mini (rebuilt hard and expert tiers, one run)
+
+Its hard and expert tiers are **one run**, not three; with three runs a figure could only stay the same or fall. The
+core tier was run from the published weights on vLLM (25 to 27 November 2026), the hard and expert cases from a 4-bit
+build (unsloth's UD-Q4_K_XL GGUF) on one RTX 3090 Ti with llama.cpp (3 to 8 December 2026), and the hard and expert
+questions partly from each. Its reasoning was set to "none", its lowest setting, and it still wrote long reasoning: 18
+of its 20 cases ended when ten replies in a row reached the 16,000-token limit of a step before any tool call.
+
+### Combined (0.6 x agentic + 0.4 x text)
+
+| Domain | Core | Hard | Expert | Overall |
+|---|---|---|---|---|
+| Personal tax | 14 | 0 | 0 | 3 |
+| Corporate tax & accounting | 20 | 0 | 0 | 4 |
+| Save | 35 | 0 | 0 | 7 |
+| Trading | 42 | 10 | 0 | 14 |
+| Insurance | 36 | 0 | 0 | 7 |
+| **All** | 28 | 2 | 0 | **7** |
+
+### Agentic tasks only
+
+| Domain | Core | Hard | Expert | Overall |
+|---|---|---|---|---|
+| Personal tax | 13 | 0 | 0 | 3 |
+| Corporate tax & accounting | 18 | 0 | 0 | 4 |
+| Save | 22 | 0 | 0 | 4 |
+| Trading | 50 | 0 | 0 | 10 |
+| Insurance | 48 | 0 | 0 | 10 |
+| **All** | 28 | 0 | 0 | **6** |
+
+### Text questions only
+
+| Domain | Core | Hard | Expert | Overall |
+|---|---|---|---|---|
+| Personal tax | 16 | 0 | 0 | 3 |
+| Corporate tax & accounting | 24 | 0 | 0 | 5 |
+| Save | 55 | 0 | 0 | 11 |
+| Trading | 31 | 25 | 0 | 19 |
+| Insurance | 19 | 0 | 0 | 4 |
+| **All** | 27 | 5 | 0 | **8** |
+
+Counts, one run: hard cases right 0 of 10, expert cases 0 of 10, hard questions 2 of 40, expert questions 0 of 20.
+Share of answer fields right (partial credit, not the score): hard cases 5, expert cases 1.
+
 ## Qwen 3.8 27B (core tier, and the pilot hard and expert tiers)
 
 **Not run on the rebuilt hard and expert tiers.** The tables below are its core tier and its result on the pilot hard
@@ -177,6 +221,8 @@ right in all three runs. The first run (15 November: overall 2, core 10) is in t
 - Claude Fable 5.2 and Claude Opus 5.5: one blind solver per shard, extra-high reasoning effort; core tier one run (587 sampled items), hard and expert tiers three runs of 25 shards each. All 75 hard and expert transcripts of each model passed the audit.
 - Letters and advice answers: two independent judges with the same prompt (`docs/JUDGE_PROMPT.md`), Claude Fable 5.2 as judge of record and Claude Opus 5.5 as cross-check; both gave identical tier scores for both models on the rebuilt tiers.
 - Qwen 4 35B-A3B, 4-bit: unsloth's UD-Q4_K_XL GGUF with its F16 vision projector, served by llama.cpp's llama-server (build 12973) on one RTX 3090 Ti (24 GB; the experts of 25 of its 40 layers in system memory), driven by the agent loop in `runners/` with its loop guard; thinking off, temperature 0, seed 1; 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply. Core tier one run (4 and 5 December), hard and expert tiers one run (5 and 6 December); a second and third hard and expert run were stopped. Of its 67 core shards 52 finished, 7 stopped at the step limit and 8 were ended by the loop guard; of its 20 case shards 8 finished, 6 stopped at the step limit and 6 were ended by the loop guard. No text reply was cut. Both judges gave identical tier scores.
+- Inkling 2 Mini: two builds. Core tier (25 to 27 November): the published weights (mixed NVFP4 and MXFP8) served by vLLM on a rented GPU. Hard and expert tiers: all 20 cases (3 to 8 December, paused from 4 to 6 December) and 28 of the 60 questions (3 and 4 December) from unsloth's UD-Q4_K_XL GGUF with its F16 vision projector, served by llama.cpp's llama-server (build 12949) on one RTX 3090 Ti (24 GB); the other 32 questions were answered on the rented GPU (27 November). Driven by the agent loop in `runners/` with its loop guard; reasoning set to "none" (its lowest setting, at which it still writes reasoning), temperature 1.0, seed 1; 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply, one reply each. Of its 67 core shards 47 finished, 3 stopped at the step limit, 1 was ended by the loop guard and 16 ended after ten replies in a row without a tool call, every one of those replies at the token limit. Of its 20 case shards none finished: 18 ended after ten such replies and 2 stopped at the step limit. Text replies at the token limit: 84 of 369 in the core tier and 56 of 60 in the hard and expert tiers; for these the runner asks once for the answer in a short second request, which gave an answer for 37 and 12 of them, so 47 core items and 44 questions have no answer. Three case shards were cut off by the pause and restarted from clean copies; two of them were cut off again when the server ended a reply with nothing in it, and one of those a third time by a network outage, and each was restarted from a clean copy.
+- For Inkling 2 Mini the two judges differ on one core Save memo, which the judge of record passed and the second judge did not: its core Save score is 35 with the judge of record, as shown, and 32 with the second judge, its overall Save score 7 and 6, and its overall 6.6 and 6.5 before rounding; no tier figure in the "All" rows changes.
 - Qwen 3.8 27B (second run, core tier and pilot tiers): hosted OpenAI-compatible API with the agent loop in `runners/`; 120 steps per core shard, 200 per case shard, 16,000 tokens a step, at most 4 page images per request, reasoning off (the service cannot cap it), temperature 0, seeds 1, 2 and 3 for the three hard and expert runs; text questions with the working written in the reply, 6,000 tokens. 18 of its 67 core shards and 8 of its 30 case shards stopped at the step limit (27 of 30 in the first run). The run was paused for 18 hours; the 18 shards it cut off were restarted from clean copies.
 - Qwen 3.8 27B (second run), text replies cut before their answer: 55 of 369 in the core tier (12 at the 6,000-token limit, 41 with the stream ended, most after about 30 minutes, 2 stopped without an answer) and 79 of 180 in the three hard and expert runs (45 at the token limit, 34 with the stream ended). For these the runner asks once for the answer in a short second request; 4 of the 55 core answers were fully right, against 87 of the 314 complete ones.
 - For Qwen 3.8 27B's second run the two judges differ on one core Save memo, which the judge of record did not pass and the second judge did: its core Save score is 20 with the judge of record, as shown, and 23 with the second judge; no tier or overall figure changes.
