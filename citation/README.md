@@ -45,10 +45,13 @@ Three further sets ask more than choosing among a few printed texts. No item of 
 
 By code, with no judge. An item is passed only when all four hold:
 
-1. **Answer.** The answer fields are right.
+1. **Answer.** The answer fields are right. An amount the question asks for has to be given: where nothing is paid
+   the answer says 0, and an amount left out is wrong.
 2. **Real.** Every citation names a source and a clause that exist, and its quote stands in that clause word for word.
    Capital letters, spacing, quotation marks and the form of dashes do not count; every letter and every figure does.
-   A quote has at least 20 characters, or is one whole line of the clause.
+   A quote has at least 20 characters, or is one whole line of the clause. A citation may name a finer place inside
+   a printed clause (`s. 143(1)(a)`, `§ 8 Abs. 1 Satz 2`) when the clause as printed holds that place. A place that
+   is not printed (`2.2(999)`) is a clause that does not exist.
 3. **Deciding.** Every clause the answer rests on is cited.
 4. **Precise.** Nothing else is cited: no clause without bearing on the question, no text that was replaced or is not
    yet in force, no rule for another kind of case.

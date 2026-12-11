@@ -12,12 +12,15 @@ An item is passed when four things hold. No judge is involved.
     answer    the answer fields are right
     real      every citation names a source and a clause that exist, and its quote stands word for word in that clause
               (case, spacing, quotation marks and the form of dashes do not count; at least 20 characters, 8 in
-              Chinese, Japanese or Korean, or one whole line of the clause)
+              Chinese, Japanese or Korean, or one whole line of the clause). A citation may name a finer place inside
+              a printed clause ("s. 1K(2)(a)", "§ 8 Abs. 1 Satz 2") when the clause as printed holds that place; a
+              place that is not there ("2.2(999)") is a clause that does not exist
     deciding  every clause the answer rests on is cited (one clause of each group in the key's `must_cite`)
     precise   nothing else is cited: no clause without bearing, no replaced or not yet effective text, no near miss
 
 Where the sources do not answer the question (`not_in_sources`), the item is passed only when the model says so and
-cites nothing. Where the right answer finds nothing (`nothing_to_cite`), every citation is one too many.
+cites nothing. Where the right answer finds nothing (`nothing_to_cite`), every citation is one too many. An amount
+the question asks for has to be given: where nothing is paid the answer says 0, and an amount left out is wrong.
 
     python3 grade_cited.py --items citation_samples.jsonl --answers answers.jsonl
 
@@ -45,7 +48,11 @@ _TRANS = str.maketrans({
 _LOCATOR_WORDS = re.compile(
     r"^(?:clauses?|sections?|subsection|sec(?=[.\d])|ss?(?=[.\d])|article|art(?=[.\d])|paragraph|para(?=[.\d])|ziffer|"
     r"ziff(?=[.\d])|nr(?=[.\d])|abschnitt|klausel|punkt|§+|第)[.:]*", re.IGNORECASE)
-_FINER = re.compile(r"(?:\([^()]*\)|(?:halbsatz|satz|hs|s|nr|alt|var)[.]?\d+[a-z]?|(?:buchstabe|buchst|lit)[.]?[a-z])$")
+# a finer place inside a printed clause: a mark in brackets, a sentence, half-sentence or alternative, a number or
+# a letter of a list
+_FINER = re.compile(r"(?:\((?P<mark>[^()]*)\)|(?P<part>halbsatz|satz|hs|s|alt|var)[.]?(?P<n>\d+)[a-z]?|nr[.]?(?P<nr>\d+[a-z]?)|"
+                    r"(?:buchstabe|buchst|lit)[.]?(?P<lit>[a-z]))$")
+_ENUMERATOR = re.compile(r"\d{1,4}[a-z]{0,2}|[a-z]{1,2}|(?=[ivx])x{0,3}(?:ix|iv|v?i{0,3})")  # '(2)', '(a)', '(1a)', '(iv)': the mark of a place, not a word
 
 
 def squash(text):
@@ -69,15 +76,46 @@ def norm_locator(locator):
     return s.strip(".:#,;")
 
 
-def resolve_locator(sections, locator):
-    """The printed clause a cited locator means: the clause itself, or the one that holds the finer place cited."""
-    loc = norm_locator(locator)
+def holds_finer(text, place):
+    """Whether a clause as printed holds a finer place a citation names (`place`: a match of _FINER). A mark in
+    brackets ('(a)', '(2)') and a number or letter of a list ('Nr. 3', 'Buchstabe b') must be printed in the clause as
+    the mark of a list ('(a)', 'a)', '3.'). A sentence, half-sentence or alternative has no number in print: it may
+    be no further than the clause's own punctuation can make. Words in brackets after a locator ('4.2 (Theft)') name
+    no place and pass."""
+    light = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", str(text if text is not None else "")).casefold())
+
+    def printed(mark, close):
+        return re.search(rf"(?:^|[\s:;,(\u2014\u2013-]){re.escape(mark)}{close}", light) is not None
+    mark = place.group("mark")
+    if mark is not None:
+        return not _ENUMERATOR.fullmatch(mark) or printed(mark, r"\)")
+    if place.group("nr"):
+        return printed(place.group("nr"), r"(?:\)|\.(?:\s|$))")
+    if place.group("lit"):
+        return printed(place.group("lit"), r"\)")
+    n, sentences = int(place.group("n")), max(1, len(re.findall(r"[.!?](?:\s|$)", light)))
+    if place.group("part") in ("satz", "s"):
+        return 1 <= n <= sentences
+    return 1 <= n <= sentences + len(re.findall(r"[;,]|\b(?:oder|or)\b", light)) + 1
+
+
+def resolve_locator(sections, locator, text_of=None):
+    """The printed clause a cited locator means: the clause itself, or the one that holds the finer place cited.
+    `text_of(key)` gives a clause's text as printed: a finer place the clause does not hold ('2.2(999)') is no
+    citation of the clause. Without `text_of` the finer place is not checked."""
+    loc, places = norm_locator(locator), []
     while loc and loc not in sections:
-        shorter = _FINER.sub("", loc).strip(".:#,;")
+        place = _FINER.search(loc)
+        shorter = (loc[:place.start()] if place else loc).strip(".:#,;")
         if shorter == loc:
             return None
+        places.append(place)
         loc = shorter
-    return loc or None
+    if not loc:
+        return None
+    if places and text_of is not None and not all(holds_finer(text_of(loc), p) for p in places):
+        return None
+    return loc
 
 
 def norm_source(label):
@@ -99,7 +137,8 @@ def _index(item):
     for src in item.get("sources") or []:
         table[norm_source(src["label"])] = {
             norm_locator(sec["locator"]): (sec["locator"], squash(sec["text"]),
-                                           {squash_quote(line) for line in sec["text"].splitlines() if line.strip()})
+                                           {squash_quote(line) for line in sec["text"].splitlines() if line.strip()},
+                                           sec["text"])
             for sec in src["sections"]}
     return table
 
@@ -114,8 +153,8 @@ def check_citation(item, citation, table=None):
     if label not in table:
         return "unknown_source", None
     sections = table[label]
-    loc = resolve_locator(sections, citation.get("locator"))
-    elsewhere = any(quote and quote in text for _, text, _ in sections.values())
+    loc = resolve_locator(sections, citation.get("locator"), text_of=lambda k: sections[k][3])
+    elsewhere = any(quote and quote in text for _, text, _, _ in sections.values())
     if loc is None:
         return ("wrong_locator" if elsewhere else "unknown_locator"), None
     text, lines = sections[loc][1], sections[loc][2]
@@ -157,7 +196,7 @@ def _field_ok(expected, got, spec, missing):
         return not missing and {_label(x) for x in got} == {_label(x) for x in expected}
     if kind == "number" or (kind is None and isinstance(expected, (int, float)) and not isinstance(expected, bool)):
         if missing or got in (None, ""):
-            return float(expected) == 0.0
+            return False  # an amount left out is not an amount of 0: the question asks for "0 if nothing is paid"
         have = _number(got)
         return have is not None and abs(have - float(expected)) <= spec.get("tolerance", 0.01) + 1e-9
     return not missing and _label(got) == _label(expected)
