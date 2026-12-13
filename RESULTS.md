@@ -1,8 +1,8 @@
-# QandyEval results, 17 November 2026 (Qwen 4 35B-A3B, 4-bit, added 6 December 2026; Inkling 2 Mini added 8 December 2026; Muse Ember 1.1 added 9 December 2026; DeepSeek V4.1 Flash added 11 December 2026)
+# QandyEval results, 17 November 2026 (Qwen 4 35B-A3B, 4-bit, added 6 December 2026; Inkling 2 Mini added 8 December 2026; Muse Ember 1.1 added 9 December 2026; DeepSeek V4.1 Flash added 11 December 2026; Kimi K3.1 added 13 December 2026)
 
 Scores are 0 to 100 on "fully correct". Overall = 0.2 x core + 0.5 x hard + 0.3 x expert. Combined = 0.6 x agentic + 0.4 x text.
 A hard or expert item counts only when it is fully correct in all three runs; the core tier is one run. Qwen 4 35B-A3B,
-Inkling 2 Mini, Muse Ember 1.1 and DeepSeek V4.1 Flash have one run of each tier (see their sections).
+Inkling 2 Mini, Muse Ember 1.1, DeepSeek V4.1 Flash and Kimi K3.1 have one run of each tier (see their sections).
 
 The hard and expert tiers below are the rebuilt set: 20 cases (two per domain at each level) and 60 questions, on cases
 and questions no run had seen. They replace the pilot set of the first results (15 November), which are kept at the end
@@ -274,6 +274,50 @@ above: core 58, hard 16, expert 4, overall 21 (agentic 62 / 10 / 0, text 53 / 25
 79, expert cases 69. All 20 cases finished and every item has an answer; 242 of its 5,319 agent steps and 33 of its 429
 question replies reached that limit.
 
+## Kimi K3.1 (rebuilt hard and expert tiers, one run)
+
+Its hard and expert tiers are **one run**, not three; with three runs a figure could only stay the same or fall. Run from
+9 to 13 December 2026 through a hosted API (Morph), at the model's default reasoning, with 16,000 tokens a step: the
+questions on 9 December, the agentic tasks and the cases from 11 to 13 December, one shard at a time. It finished 18 of
+its 20 cases; 9 of the 113 case deliverables have no answer, all of them in the two corporate-tax cases it did not
+finish. Every question has an answer.
+
+### Combined (0.6 x agentic + 0.4 x text)
+
+| Domain | Core | Hard | Expert | Overall |
+|---|---|---|---|---|
+| Personal tax | 58 | 35 | 0 | 29 |
+| Corporate tax & accounting | 68 | 30 | 30 | 38 |
+| Save | 50 | 15 | 10 | 20 |
+| Trading | 70 | 20 | 20 | 30 |
+| Insurance | 58 | 5 | 10 | 17 |
+| **All** | 63 | 21 | 14 | **27** |
+
+### Agentic tasks only
+
+| Domain | Core | Hard | Expert | Overall |
+|---|---|---|---|---|
+| Personal tax | 55 | 50 | 0 | 36 |
+| Corporate tax & accounting | 66 | 0 | 0 | 13 |
+| Save | 35 | 0 | 0 | 7 |
+| Trading | 70 | 0 | 0 | 14 |
+| Insurance | 69 | 0 | 0 | 14 |
+| **All** | 62 | 10 | 0 | **17** |
+
+### Text questions only
+
+| Domain | Core | Hard | Expert | Overall |
+|---|---|---|---|---|
+| Personal tax | 64 | 12 | 0 | 19 |
+| Corporate tax & accounting | 70 | 75 | 75 | 74 |
+| Save | 73 | 38 | 25 | 41 |
+| Trading | 69 | 50 | 50 | 54 |
+| Insurance | 42 | 12 | 25 | 22 |
+| **All** | 64 | 38 | 35 | **42** |
+
+Counts, one run: hard cases right 1 of 10, expert cases 0 of 10, hard questions 15 of 40, expert questions 7 of 20.
+Share of answer fields right (partial credit, not the score): hard cases 72, expert cases 63.
+
 ## Qwen 3.8 27B (core tier, and the pilot hard and expert tiers)
 
 **Not run on the rebuilt hard and expert tiers.** The tables below are its core tier and its result on the pilot hard
@@ -326,6 +370,8 @@ right in all three runs. The first run (15 November: overall 2, core 10) is in t
 - DeepSeek V4.1 Flash: a hosted OpenAI-compatible API (Morph, model `morph-dsv41flash-1017`), driven by the agent loop in `runners/` with its loop guard; run on 9 December 2026; the model's default reasoning (no reasoning setting sent), which the API returns beside the reply; temperature 0, seed 1; 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply, one reply each. Of its 67 core shards 56 finished, 1 stopped at the step limit and 10 ended after ten replies in a row without a tool call, every one of those replies at the token limit with nothing but reasoning. Of its 20 case shards 1 finished and 19 ended after ten such replies. Agent steps at the token limit: 372 of 2,827 in the core tier and 387 of 1,054 in the cases. Text replies at the token limit: 68 of 369 in the core tier and 51 of 60 in the hard and expert tiers; for these the runner asks once for the answer in a short second request (with reasoning off), which gave an answer for every one of them. No answer: 35 of the 218 core agentic items and 99 of the 113 case deliverables.
 - For DeepSeek V4.1 Flash the two judges differ on two core advice answers, one in personal tax and one in corporate tax, which the second judge passed and the judge of record did not: its core text score is 53 with the judge of record, as shown, and 54 with the second judge (personal tax 52 and 53, corporate tax & accounting 51 and 52), its core combined score 54 and 55 (personal tax 40 and 41, corporate tax & accounting 52 and 53), and its overall personal tax score 10 and 11; its overall is 17 with both.
 - DeepSeek V4.1 Flash, second run (9 to 11 December 2026, 64,000 tokens a step, otherwise as above; not in the tables): of its 67 core shards 66 finished and 1 stopped at the step limit, and all 20 case shards finished. Agent steps at the token limit: 136 of 3,300 in the core tier and 106 of 2,019 in the cases; text replies at the token limit: 23 of 369 in the core tier and 10 of 60 in the hard and expert tiers, and the second request gave an answer for each. Both judges give core 58, hard 16, expert 4, overall 21; they differ on one core Save memo, which the judge of record passed and the second judge did not (core Save 64 and 61).
+- Kimi K3.1: a hosted OpenAI-compatible API (Morph, model `morph-kimik31`), driven by the agent loop in `runners/` with its loop guard; text questions run on 9 December 2026, agentic shards and cases from 11 to 13 December 2026; the model's default reasoning (no reasoning setting sent), which the API returns beside the reply; temperature 0, seed 1; 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply, one reply each. The agentic shards and the cases were sent one at a time, and each request waited until the host's limit on input tokens a minute allowed it and, when the host plan's daily allowance was used up, until it was renewed; the loop, the tools, the prompts and every request are otherwise those of `runners/endpoint_agent.py`. Of its 67 core shards 64 finished, 1 stopped at the step limit and 2 ended after the same failing call ten times. Of its 20 case shards 18 finished, 1 stopped at the step limit and 1 ended after the same failing call ten times. Agent steps at the token limit: 2 of 1,286 in the core tier and 1 of 658 in the cases. Text replies at the token limit: 5 of 369 in the core tier and 3 of 60 in the hard and expert tiers; for these the runner asks once for the answer in a short second request (with reasoning off), which gave an answer for every one of them. No answer: 5 of the 218 core agentic items and 9 of the 113 case deliverables.
+- For Kimi K3.1 the two judges differ on three core items. Two Save memos the judge of record passed and the second judge did not: its core Save agentic score is 35 with the judge of record, as shown, and 26 with the second judge, and its core Save combined score 50 and 45. One Insurance advice answer the second judge passed and the judge of record did not: its core Insurance text score is 42 and 44, and its core Insurance combined score 58 and 59. Its core agentic score is 62 and 61 and its core combined score 63 and 62, and its overall agentic Save score 7 and 5; no hard or expert figure and no combined overall figure changes, and its overall is 27 with both.
 - Qwen 3.8 27B (second run, core tier and pilot tiers): hosted OpenAI-compatible API with the agent loop in `runners/`; 120 steps per core shard, 200 per case shard, 16,000 tokens a step, at most 4 page images per request, reasoning off (the service cannot cap it), temperature 0, seeds 1, 2 and 3 for the three hard and expert runs; text questions with the working written in the reply, 6,000 tokens. 18 of its 67 core shards and 8 of its 30 case shards stopped at the step limit (27 of 30 in the first run). The run was paused for 18 hours; the 18 shards it cut off were restarted from clean copies.
 - Qwen 3.8 27B (second run), text replies cut before their answer: 55 of 369 in the core tier (12 at the 6,000-token limit, 41 with the stream ended, most after about 30 minutes, 2 stopped without an answer) and 79 of 180 in the three hard and expert runs (45 at the token limit, 34 with the stream ended). For these the runner asks once for the answer in a short second request; 4 of the 55 core answers were fully right, against 87 of the 314 complete ones.
 - For Qwen 3.8 27B's second run the two judges differ on one core Save memo, which the judge of record did not pass and the second judge did: its core Save score is 20 with the judge of record, as shown, and 23 with the second judge; no tier or overall figure changes.
