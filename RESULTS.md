@@ -1,8 +1,10 @@
-# QandyEval results, 17 November 2026 (Qwen 4 35B-A3B, 4-bit, added 6 December 2026; Inkling 2 Mini added 8 December 2026; Muse Ember 1.1 added 9 December 2026; DeepSeek V4.1 Flash added 11 December 2026; Kimi K3.1 added 13 December 2026)
+# QandyEval results, 17 November 2026 (Qwen 4 35B-A3B, 4-bit, added 6 December 2026; Inkling 2 Mini added 8 December 2026; Muse Ember 1.1 added 9 December 2026; DeepSeek V4.1 Flash added 11 December 2026; Kimi K3.1 added 13 December 2026; GPT-6.3 Astra added 14 December 2026)
 
 Scores are 0 to 100 on "fully correct". Overall = 0.2 x core + 0.5 x hard + 0.3 x expert. Combined = 0.6 x agentic + 0.4 x text.
 A hard or expert item counts only when it is fully correct in all three runs; the core tier is one run. Qwen 4 35B-A3B,
 Inkling 2 Mini, Muse Ember 1.1, DeepSeek V4.1 Flash and Kimi K3.1 have one run of each tier (see their sections).
+GPT-6.3 Astra's figures are not on the same footing as the others: its run was not audited and its letters and advice
+answers were marked by other judges, in two passes whose range is shown (see its section).
 
 The hard and expert tiers below are the rebuilt set: 20 cases (two per domain at each level) and 60 questions, on cases
 and questions no run had seen. They replace the pilot set of the first results (15 November), which are kept at the end
@@ -318,6 +320,58 @@ finish. Every question has an answer.
 Counts, one run: hard cases right 1 of 10, expert cases 0 of 10, hard questions 15 of 40, expert questions 7 of 20.
 Share of answer fields right (partial credit, not the score): hard cases 72, expert cases 63.
 
+## GPT-6.3 Astra (rebuilt hard and expert tiers, three runs; not audited, marked by other judges)
+
+**Not on the same footing as the other sections.** Run on 14 December 2026 in a cloud sandbox, as an agent with its own
+tools at extra-high reasoning effort: the core tier once (578 items: 369 text and 209 agentic; the 9 live paper-trading
+items left out, as for every model) and the hard and expert tiers three times. Its solver transcripts were not put
+through the transcript audit. Its letters and advice answers were marked by two passes of GPT-6.2 Astra, not by the
+judge of record and the cross-check of the other sections; everything else was graded by the benchmark's code. The two
+passes differ on one hard Save case and two core questions, one in personal tax and one in Save. A figure given as a
+range is the range of the two passes; a single figure is the same with both. The scorecard behind this section gives
+the core tier by domain only as a share of items right, so the tables below have no core column.
+
+### Combined (0.6 x agentic + 0.4 x text)
+
+| Domain | Hard | Expert | Overall |
+|---|---|---|---|
+| Personal tax | 60 | 60 | 65 |
+| Corporate tax & accounting | 35 | 20 | 42 |
+| Save | 25–55 | 20 | 34–49 |
+| Trading | 95 | 60 | 85 |
+| Insurance | 40 | 30 | 47 |
+| **All** | 51–57 | 38 | **55–58** |
+
+### Agentic tasks only
+
+| Domain | Hard | Expert | Overall |
+|---|---|---|---|
+| Personal tax | 50 | 50 | 57 |
+| Corporate tax & accounting | 0 | 0 | 19 |
+| Save | 0–50 | 0 | 15–40 |
+| Trading | 100 | 50 | 85 |
+| Insurance | 0 | 0 | 18 |
+| **All** | 30–40 | 20 | **39–44** |
+
+### Text questions only
+
+| Domain | Hard | Expert | Overall |
+|---|---|---|---|
+| Personal tax | 75 | 75 | 78 |
+| Corporate tax & accounting | 88 | 50 | 77 |
+| Save | 62 | 50 | 63 |
+| Trading | 88 | 75 | 85 |
+| Insurance | 100 | 75 | 90 |
+| **All** | 82 | 65 | **79** |
+
+Core tier, all domains: 90 combined, 90 agentic, 90 to 91 text. Share of core items fully right by domain, agentic and
+text pooled (not the weighted core score of the other sections): personal tax 88 to 89, corporate tax & accounting 93,
+Save 82 to 83, trading 97, insurance 89.
+
+Counts, three runs: hard cases right in all three 3 or 4 of 10, expert cases 2 of 10, hard questions 33 of 40, expert
+questions 13 of 20. Case deliverables right over the three runs: 289 or 291 of 339.
+Share of answer fields right (partial credit, not the score): hard cases 95, expert cases 97.
+
 ## Qwen 3.8 27B (core tier, and the pilot hard and expert tiers)
 
 **Not run on the rebuilt hard and expert tiers.** The tables below are its core tier and its result on the pilot hard
@@ -372,6 +426,7 @@ right in all three runs. The first run (15 November: overall 2, core 10) is in t
 - DeepSeek V4.1 Flash, second run (9 to 11 December 2026, 64,000 tokens a step, otherwise as above; not in the tables): of its 67 core shards 66 finished and 1 stopped at the step limit, and all 20 case shards finished. Agent steps at the token limit: 136 of 3,300 in the core tier and 106 of 2,019 in the cases; text replies at the token limit: 23 of 369 in the core tier and 10 of 60 in the hard and expert tiers, and the second request gave an answer for each. Both judges give core 58, hard 16, expert 4, overall 21; they differ on one core Save memo, which the judge of record passed and the second judge did not (core Save 64 and 61).
 - Kimi K3.1: a hosted OpenAI-compatible API (Morph, model `morph-kimik31`), driven by the agent loop in `runners/` with its loop guard; text questions run on 9 December 2026, agentic shards and cases from 11 to 13 December 2026; the model's default reasoning (no reasoning setting sent), which the API returns beside the reply; temperature 0, seed 1; 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply, one reply each. The agentic shards and the cases were sent one at a time, and each request waited until the host's limit on input tokens a minute allowed it and, when the host plan's daily allowance was used up, until it was renewed; the loop, the tools, the prompts and every request are otherwise those of `runners/endpoint_agent.py`. Of its 67 core shards 64 finished, 1 stopped at the step limit and 2 ended after the same failing call ten times. Of its 20 case shards 18 finished, 1 stopped at the step limit and 1 ended after the same failing call ten times. Agent steps at the token limit: 2 of 1,286 in the core tier and 1 of 658 in the cases. Text replies at the token limit: 5 of 369 in the core tier and 3 of 60 in the hard and expert tiers; for these the runner asks once for the answer in a short second request (with reasoning off), which gave an answer for every one of them. No answer: 5 of the 218 core agentic items and 9 of the 113 case deliverables.
 - For Kimi K3.1 the two judges differ on three core items. Two Save memos the judge of record passed and the second judge did not: its core Save agentic score is 35 with the judge of record, as shown, and 26 with the second judge, and its core Save combined score 50 and 45. One Insurance advice answer the second judge passed and the judge of record did not: its core Insurance text score is 42 and 44, and its core Insurance combined score 58 and 59. Its core agentic score is 62 and 61 and its core combined score 63 and 62, and its overall agentic Save score 7 and 5; no hard or expert figure and no combined overall figure changes, and its overall is 27 with both.
+- GPT-6.3 Astra: fresh solvers, one per blind shard, as agents with file and shell tools at extra-high reasoning effort in a cloud sandbox, run on 14 December 2026; core tier one run, hard and expert tiers three runs. The simulated systems were reached through a local relay. The run's report says that "offline code ran in a Bubblewrap/seccomp sandbox instead of Docker" and that Docker equivalence was not verified. No transcript audit was made. Letters and advice answers: two passes of GPT-6.2 Astra at extra-high reasoning effort against the fixed criteria; all other outputs by the benchmark's grading code. The fingerprints of the frozen sets, the samples and the frozen grading code equal those of the other runs. We have not seen its answers, its transcripts or its judges' notes; the figures are those of its scorecard, whose arithmetic we checked.
 - Qwen 3.8 27B (second run, core tier and pilot tiers): hosted OpenAI-compatible API with the agent loop in `runners/`; 120 steps per core shard, 200 per case shard, 16,000 tokens a step, at most 4 page images per request, reasoning off (the service cannot cap it), temperature 0, seeds 1, 2 and 3 for the three hard and expert runs; text questions with the working written in the reply, 6,000 tokens. 18 of its 67 core shards and 8 of its 30 case shards stopped at the step limit (27 of 30 in the first run). The run was paused for 18 hours; the 18 shards it cut off were restarted from clean copies.
 - Qwen 3.8 27B (second run), text replies cut before their answer: 55 of 369 in the core tier (12 at the 6,000-token limit, 41 with the stream ended, most after about 30 minutes, 2 stopped without an answer) and 79 of 180 in the three hard and expert runs (45 at the token limit, 34 with the stream ended). For these the runner asks once for the answer in a short second request; 4 of the 55 core answers were fully right, against 87 of the 314 complete ones.
 - For Qwen 3.8 27B's second run the two judges differ on one core Save memo, which the judge of record did not pass and the second judge did: its core Save score is 20 with the judge of record, as shown, and 23 with the second judge; no tier or overall figure changes.
