@@ -1,4 +1,4 @@
-# QandyEval results, 17 November 2026 (Qwen 4 35B-A3B, 4-bit, added 6 December 2026; Inkling 2 Mini added 8 December 2026, its second and third runs 14 December 2026; Muse Ember 1.1 added 9 December 2026; DeepSeek V4.1 Flash added 11 December 2026; Kimi K3.1 added 13 December 2026; GPT-6.3 Astra added 14 December 2026)
+# QandyEval results, 17 November 2026 (Qwen 4 35B-A3B, 4-bit, added 6 December 2026; Inkling 2 Mini added 8 December 2026, its second and third runs 14 December 2026; Muse Ember 1.1 added 9 December 2026; DeepSeek V4.1 Flash added 11 December 2026, changed to its newer version 16 December 2026; Kimi K3.1 added 13 December 2026; GPT-6.3 Astra added 14 December 2026)
 
 Scores are 0 to 100 on "fully correct". Overall = 0.2 x core + 0.5 x hard + 0.3 x expert. Combined = 0.6 x agentic + 0.4 x text.
 A hard or expert item counts only when it is fully correct in all three runs; the core tier is one run. Qwen 4 35B-A3B,
@@ -233,51 +233,59 @@ cases 63. No agent step and 6 of its 429 question replies reached that limit.
 ## DeepSeek V4.1 Flash (rebuilt hard and expert tiers, one run)
 
 Its hard and expert tiers are **one run**, not three; with three runs a figure could only stay the same or fall. Run on
-9 December 2026 through a hosted API (Morph), at the model's default reasoning, with 16,000 tokens a step. A reply that
-reached the limit while still reasoning held no text and no tool call: 19 of its 20 cases ended when ten replies in a
-row did, and 99 of the 113 case deliverables have no answer. Every question has an answer.
+15 and 16 December 2026 through a hosted API (Morph), the host's newer version of the model (`morph-dsv41flash-1214`),
+at the model's default reasoning, with 16,000 tokens a step. A reply that reached the limit while still reasoning held
+no text and no tool call: all 20 of its cases ended when ten replies in a row did, and 108 of the 113 case deliverables
+have no answer. Every question has an answer.
 
 ### Combined (0.6 x agentic + 0.4 x text)
 
 | Domain | Core | Hard | Expert | Overall |
 |---|---|---|---|---|
-| Personal tax | 40 | 5 | 0 | 10 |
-| Corporate tax & accounting | 52 | 5 | 0 | 13 |
-| Save | 55 | 10 | 10 | 19 |
-| Trading | 71 | 20 | 10 | 27 |
-| Insurance | 57 | 5 | 10 | 17 |
-| **All** | 54 | 9 | 6 | **17** |
+| Personal tax | 32 | 0 | 0 | 6 |
+| Corporate tax & accounting | 50 | 15 | 10 | 20 |
+| Save | 61 | 5 | 0 | 15 |
+| Trading | 62 | 20 | 20 | 28 |
+| Insurance | 49 | 5 | 10 | 15 |
+| **All** | 50 | 9 | 8 | **17** |
 
 ### Agentic tasks only
 
 | Domain | Core | Hard | Expert | Overall |
 |---|---|---|---|---|
-| Personal tax | 32 | 0 | 0 | 6 |
-| Corporate tax & accounting | 53 | 0 | 0 | 11 |
-| Save | 48 | 0 | 0 | 10 |
-| Trading | 75 | 0 | 0 | 15 |
-| Insurance | 69 | 0 | 0 | 14 |
-| **All** | 56 | 0 | 0 | **11** |
+| Personal tax | 23 | 0 | 0 | 4 |
+| Corporate tax & accounting | 48 | 0 | 0 | 10 |
+| Save | 56 | 0 | 0 | 11 |
+| Trading | 65 | 0 | 0 | 13 |
+| Insurance | 56 | 0 | 0 | 11 |
+| **All** | 49 | 0 | 0 | **10** |
 
 ### Text questions only
 
 | Domain | Core | Hard | Expert | Overall |
 |---|---|---|---|---|
-| Personal tax | 52 | 12 | 0 | 17 |
-| Corporate tax & accounting | 51 | 12 | 0 | 16 |
-| Save | 66 | 25 | 25 | 33 |
-| Trading | 65 | 50 | 25 | 45 |
+| Personal tax | 46 | 0 | 0 | 9 |
+| Corporate tax & accounting | 53 | 38 | 25 | 37 |
+| Save | 69 | 12 | 0 | 20 |
+| Trading | 58 | 50 | 50 | 52 |
 | Insurance | 38 | 12 | 25 | 21 |
-| **All** | 53 | 22 | 15 | **26** |
+| **All** | 52 | 22 | 20 | **28** |
 
-Counts, one run: hard cases right 0 of 10, expert cases 0 of 10, hard questions 9 of 40, expert questions 3 of 20.
-Share of answer fields right (partial credit, not the score): hard cases 16, expert cases 3.
+Counts, one run: hard cases right 0 of 10, expert cases 0 of 10, hard questions 9 of 40, expert questions 4 of 20.
+Share of answer fields right (partial credit, not the score): hard cases 2, expert cases 0.
 
-A second run from 9 to 11 December with 64,000 tokens a step, everything else unchanged, is not part of the tables
-above: core 58, hard 16, expert 4, overall 21 (agentic 62 / 10 / 0, text 53 / 25 / 10). Counts: hard cases right 1 of
-10, expert cases 0 of 10, hard questions 10 of 40, expert questions 2 of 20. Share of answer fields right: hard cases
-79, expert cases 69. All 20 cases finished and every item has an answer; 242 of its 5,319 agent steps and 33 of its 429
-question replies reached that limit.
+Until 16 December 2026 these tables showed the host's earlier version of the model (`morph-dsv41flash-1017`), run on 9
+December 2026 under the same conditions: core 54, hard 9, expert 6, overall 17 (agentic 56 / 0 / 0, text 53 / 22 / 15);
+by domain, overall: personal tax 10, corporate tax & accounting 13, Save 19, trading 27, insurance 17. Counts: hard
+cases right 0 of 10, expert cases 0 of 10, hard questions 9 of 40, expert questions 3 of 20. Share of answer fields
+right: hard cases 16, expert cases 3. Of its 20 cases 19 ended when ten replies in a row reached the limit, and 99 of
+the 113 case deliverables had no answer.
+
+A second run of that earlier version from 9 to 11 December with 64,000 tokens a step, everything else unchanged, is not
+part of the tables above: core 58, hard 16, expert 4, overall 21 (agentic 62 / 10 / 0, text 53 / 25 / 10). Counts: hard
+cases right 1 of 10, expert cases 0 of 10, hard questions 10 of 40, expert questions 2 of 20. Share of answer fields
+right: hard cases 79, expert cases 69. All 20 cases finished and every item has an answer; 242 of its 5,319 agent steps
+and 33 of its 429 question replies reached that limit.
 
 ## Kimi K3.1 (rebuilt hard and expert tiers, one run)
 
@@ -424,9 +432,10 @@ right in all three runs. The first run (15 November: overall 2, core 10) is in t
 - Muse Ember 1.1: Meta's API (OpenAI-compatible, model `muse-ember-1.1`), driven by the agent loop in `runners/` with its loop guard; run on 9 December 2026; the model's default reasoning (no reasoning setting sent), which the API does not return; temperature 0, seed 1; 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply, one reply each. Of its 67 core shards 64 finished, 1 stopped at the step limit and 2 ended after ten replies in a row without a tool call, every one of those replies at the token limit. Of its 20 case shards 14 finished, 1 stopped at the step limit and 5 ended after ten such replies. Agent steps at the token limit: 86 of 1,973 in the core tier and 127 of 996 in the cases. Text replies at the token limit: 71 of 369 in the core tier and 44 of 60 in the hard and expert tiers; for these the runner asks once for the answer in a short second request (for this model with reasoning set to "minimal"; the API refuses "none"), which gave an answer for 63 and 31 of them, so 8 core questions and 13 hard and expert questions have no answer.
 - For Muse Ember 1.1 the two judges differ on one core Insurance advice answer, which the judge of record passed and the second judge did not: its core Insurance text score is 33 with the judge of record, as shown, and 32 with the second judge, and its core Insurance combined score 48 and 47; no "All" row and no overall figure changes.
 - Muse Ember 1.1, second run (9 December 2026, 64,000 tokens a step, otherwise as above; not in the tables): of its 67 core shards 66 finished and 1 stopped at the step limit, and all 20 case shards finished. No agent step reached the token limit; 5 of 369 core text replies and 1 of 60 hard and expert replies did, and the second request gave an answer for each. Both judges give core 52, hard 9, expert 6, overall 17.
-- DeepSeek V4.1 Flash: a hosted OpenAI-compatible API (Morph, model `morph-dsv41flash-1017`), driven by the agent loop in `runners/` with its loop guard; run on 9 December 2026; the model's default reasoning (no reasoning setting sent), which the API returns beside the reply; temperature 0, seed 1; 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply, one reply each. Of its 67 core shards 56 finished, 1 stopped at the step limit and 10 ended after ten replies in a row without a tool call, every one of those replies at the token limit with nothing but reasoning. Of its 20 case shards 1 finished and 19 ended after ten such replies. Agent steps at the token limit: 372 of 2,827 in the core tier and 387 of 1,054 in the cases. Text replies at the token limit: 68 of 369 in the core tier and 51 of 60 in the hard and expert tiers; for these the runner asks once for the answer in a short second request (with reasoning off), which gave an answer for every one of them. No answer: 35 of the 218 core agentic items and 99 of the 113 case deliverables.
-- For DeepSeek V4.1 Flash the two judges differ on two core advice answers, one in personal tax and one in corporate tax, which the second judge passed and the judge of record did not: its core text score is 53 with the judge of record, as shown, and 54 with the second judge (personal tax 52 and 53, corporate tax & accounting 51 and 52), its core combined score 54 and 55 (personal tax 40 and 41, corporate tax & accounting 52 and 53), and its overall personal tax score 10 and 11; its overall is 17 with both.
-- DeepSeek V4.1 Flash, second run (9 to 11 December 2026, 64,000 tokens a step, otherwise as above; not in the tables): of its 67 core shards 66 finished and 1 stopped at the step limit, and all 20 case shards finished. Agent steps at the token limit: 136 of 3,300 in the core tier and 106 of 2,019 in the cases; text replies at the token limit: 23 of 369 in the core tier and 10 of 60 in the hard and expert tiers, and the second request gave an answer for each. Both judges give core 58, hard 16, expert 4, overall 21; they differ on one core Save memo, which the judge of record passed and the second judge did not (core Save 64 and 61).
+- DeepSeek V4.1 Flash: a hosted OpenAI-compatible API (Morph, model `morph-dsv41flash-1214`, the host's newer version of the model), driven by the agent loop in `runners/` with its loop guard; run on 15 and 16 December 2026; the model's default reasoning (no reasoning setting sent), which the API returns beside the reply; temperature 0, seed 1; 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply, one reply each. Of its 67 core shards 49 finished, 1 stopped at the step limit and 17 ended after ten replies in a row without a tool call, every one of those replies at the token limit with nothing but reasoning. All 20 of its case shards ended after ten such replies. Agent steps at the token limit: 440 of 2,768 in the core tier and 340 of 904 in the cases. Text replies at the token limit: 45 of 369 in the core tier and 34 of 60 in the hard and expert tiers; for these the runner asks once for the answer in a short second request (with reasoning off), which gave an answer for every one of them. No answer: 55 of the 218 core agentic items and 108 of the 113 case deliverables.
+- For DeepSeek V4.1 Flash the two judges give the same pass or fail on every core answer, so every figure is the same with both; its hard and expert tiers held no written answer for a judge to mark.
+- DeepSeek V4.1 Flash, earlier version (model `morph-dsv41flash-1017`; run on 9 December 2026, otherwise as above; in the tables until 16 December 2026): core 54, hard 9, expert 6, overall 17. Of its 67 core shards 56 finished, 1 stopped at the step limit and 10 ended after ten replies in a row without a tool call, every one of those replies at the token limit with nothing but reasoning. Of its 20 case shards 1 finished and 19 ended after ten such replies. Agent steps at the token limit: 372 of 2,827 in the core tier and 387 of 1,054 in the cases. Text replies at the token limit: 68 of 369 in the core tier and 51 of 60 in the hard and expert tiers; for these the runner asks once for the answer in a short second request (with reasoning off), which gave an answer for every one of them. No answer: 35 of the 218 core agentic items and 99 of the 113 case deliverables. The two judges differed on two core advice answers, one in personal tax and one in corporate tax, which the second judge passed and the judge of record did not: its core text score is 53 with the judge of record and 54 with the second judge (personal tax 52 and 53, corporate tax & accounting 51 and 52), its core combined score 54 and 55 (personal tax 40 and 41, corporate tax & accounting 52 and 53), and its overall personal tax score 10 and 11; its overall is 17 with both.
+- DeepSeek V4.1 Flash, earlier version, second run (9 to 11 December 2026, 64,000 tokens a step, otherwise as its first run; not in the tables): of its 67 core shards 66 finished and 1 stopped at the step limit, and all 20 case shards finished. Agent steps at the token limit: 136 of 3,300 in the core tier and 106 of 2,019 in the cases; text replies at the token limit: 23 of 369 in the core tier and 10 of 60 in the hard and expert tiers, and the second request gave an answer for each. Both judges give core 58, hard 16, expert 4, overall 21; they differ on one core Save memo, which the judge of record passed and the second judge did not (core Save 64 and 61).
 - Kimi K3.1: a hosted OpenAI-compatible API (Morph, model `morph-kimik31`), driven by the agent loop in `runners/` with its loop guard; text questions run on 9 December 2026, agentic shards and cases from 11 to 13 December 2026; the model's default reasoning (no reasoning setting sent), which the API returns beside the reply; temperature 0, seed 1; 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply, one reply each. The agentic shards and the cases were sent one at a time, and each request waited until the host's limit on input tokens a minute allowed it and, when the host plan's daily allowance was used up, until it was renewed; the loop, the tools, the prompts and every request are otherwise those of `runners/endpoint_agent.py`. Of its 67 core shards 64 finished, 1 stopped at the step limit and 2 ended after the same failing call ten times. Of its 20 case shards 18 finished, 1 stopped at the step limit and 1 ended after the same failing call ten times. Agent steps at the token limit: 2 of 1,286 in the core tier and 1 of 658 in the cases. Text replies at the token limit: 5 of 369 in the core tier and 3 of 60 in the hard and expert tiers; for these the runner asks once for the answer in a short second request (with reasoning off), which gave an answer for every one of them. No answer: 5 of the 218 core agentic items and 9 of the 113 case deliverables.
 - For Kimi K3.1 the two judges differ on three core items. Two Save memos the judge of record passed and the second judge did not: its core Save agentic score is 35 with the judge of record, as shown, and 26 with the second judge, and its core Save combined score 50 and 45. One Insurance advice answer the second judge passed and the judge of record did not: its core Insurance text score is 42 and 44, and its core Insurance combined score 58 and 59. Its core agentic score is 62 and 61 and its core combined score 63 and 62, and its overall agentic Save score 7 and 5; no hard or expert figure and no combined overall figure changes, and its overall is 27 with both.
 - GPT-6.3 Astra: fresh solvers, one per blind shard, as agents with file and shell tools at extra-high reasoning effort in a cloud sandbox, run on 14 December 2026; core tier one run, hard and expert tiers three runs. The simulated systems were reached through a local relay. The run's report says that "offline code ran in a Bubblewrap/seccomp sandbox instead of Docker" and that Docker equivalence was not verified. No transcript audit was made. Letters and advice answers: two passes of GPT-6.2 Astra at extra-high reasoning effort against the fixed criteria; all other outputs by the benchmark's grading code. The fingerprints of the frozen sets, the samples and the frozen grading code equal those of the other runs. We have not seen its answers, its transcripts or its judges' notes; the figures are those of its scorecard, whose arithmetic we checked.

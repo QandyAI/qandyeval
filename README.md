@@ -9,26 +9,26 @@ covers five domains in nine jurisdictions, and every answer is graded against an
 It is built by [QANDY](https://qandy.ai), the company behind QANDY SAVE and the QANDY 2.0 model.
 Results are also shown at [qandy.ai/qandyeval](https://qandy.ai/qandyeval/).
 
-## Results (17 November 2026; Qwen 4 35B-A3B added 6 December 2026, Inkling 2 Mini 8 December 2026 and its second and third runs 14 December 2026, Muse Ember 1.1 9 December 2026, DeepSeek V4.1 Flash 11 December 2026, Kimi K3.1 13 December 2026, GPT-6.3 Astra 14 December 2026)
+## Results (17 November 2026; Qwen 4 35B-A3B added 6 December 2026, Inkling 2 Mini 8 December 2026 and its second and third runs 14 December 2026, Muse Ember 1.1 9 December 2026, DeepSeek V4.1 Flash 11 December 2026 and its newer version 16 December 2026, Kimi K3.1 13 December 2026, GPT-6.3 Astra 14 December 2026)
 
 Overall score, 0 to 100. Higher is better.
 
 | Domain | Claude Fable 5.2 | Claude Opus 5.5 | Qwen 3.8 27B* | Qwen 4 35B-A3B, 4-bit† | Inkling 2 Mini‡ | Muse Ember 1.1§ | DeepSeek V4.1 Flash¶ | Kimi K3.1‖ | GPT-6.3 Astra# |
 |---|---|---|---|---|---|---|---|---|---|
-| Personal tax | 52 | 50 | 4 | 3 | 3 | 10 | 10 | 29 | 65 |
-| Corporate tax & accounting | 58 | 42 | 4 | 4 | 4 | 21 | 13 | 38 | 42 |
-| Save | 35 | 34 | 4 | 6 | 7 | 8 | 19 | 20 | 34–49 |
-| Trading | 74 | 66 | 7 | 7 | 11 | 32 | 27 | 30 | 85 |
-| Insurance | 59 | 34 | 6 | 6 | 7 | 12 | 17 | 17 | 47 |
+| Personal tax | 52 | 50 | 4 | 3 | 3 | 10 | 6 | 29 | 65 |
+| Corporate tax & accounting | 58 | 42 | 4 | 4 | 4 | 21 | 20 | 38 | 42 |
+| Save | 35 | 34 | 4 | 6 | 7 | 8 | 15 | 20 | 34–49 |
+| Trading | 74 | 66 | 7 | 7 | 11 | 32 | 28 | 30 | 85 |
+| Insurance | 59 | 34 | 6 | 6 | 7 | 12 | 15 | 17 | 47 |
 | **Overall** | **56** | **45** | **5** | **5** | **6** | **16** | **17** | **27** | **55–58** |
 
 By tier:
 
 | Tier (weight) | Claude Fable 5.2 | Claude Opus 5.5 | Qwen 3.8 27B* | Qwen 4 35B-A3B, 4-bit† | Inkling 2 Mini‡ | Muse Ember 1.1§ | DeepSeek V4.1 Flash¶ | Kimi K3.1‖ | GPT-6.3 Astra# |
 |---|---|---|---|---|---|---|---|---|---|
-| Core (20%) | 90 | 85 | 24 | 22 | 28 | 51 | 54 | 63 | 90 |
+| Core (20%) | 90 | 85 | 24 | 22 | 28 | 51 | 50 | 63 | 90 |
 | Hard (50%) | 56 | 42 | 0 | 1 | 1 | 10 | 9 | 21 | 51–57 |
-| Expert (30%) | 32 | 24 | 0 | 0 | 0 | 4 | 6 | 14 | 38 |
+| Expert (30%) | 32 | 24 | 0 | 0 | 0 | 4 | 8 | 14 | 38 |
 
 \* Qwen 3.8 27B has not been run on the rebuilt hard and expert tiers. Its figures are its core tier and its result on
 the pilot hard and expert tiers, where it had no item right in all three runs.
@@ -54,11 +54,13 @@ with 64,000 tokens a step, outside the conditions of these tables, scored 17 (se
 expert case right and 12 of the 60 hard and expert questions.
 
 ¶ DeepSeek V4.1 Flash was run through a hosted API (Morph) on the rebuilt hard and expert tiers, one run instead of
-three; with three runs a figure could only stay the same or fall. It reasons before every reply, and a reply that
-reached the 16,000-token limit of a step while still reasoning held no text and no tool call: 19 of its 20 cases ended
-when ten replies in a row did, so 99 of the 113 case deliverables have no answer. A second run with 64,000 tokens a
-step, outside the conditions of these tables, finished all 20 cases and scored 21 (see the limits below). In the run
-shown it had no hard or expert case right and 12 of the 60 hard and expert questions.
+three; with three runs a figure could only stay the same or fall. The column shows the host's newer version of the model
+(`morph-dsv41flash-1214`), run on 15 and 16 December 2026. Until 16 December 2026 it showed the host's earlier version
+(`morph-dsv41flash-1017`), which scored 17 as well (core 54, hard 9, expert 6). It reasons before every reply, and a
+reply that reached the 16,000-token limit of a step while still reasoning held no text and no tool call: all 20 of its
+cases ended when ten replies in a row did, so 108 of the 113 case deliverables have no answer. A second run of the
+earlier version with 64,000 tokens a step, outside the conditions of these tables, finished all 20 cases and scored 21
+(see the limits below). In the run shown it had no hard or expert case right and 13 of the 60 hard and expert questions.
 
 ‖ Kimi K3.1 was run through a hosted API (Morph) on the rebuilt hard and expert tiers, one run instead of three; with
 three runs a figure could only stay the same or fall. Its agentic work was sent one shard at a time, each request held
@@ -160,18 +162,17 @@ How each model was run for the results above:
 | Core tier | One run | One run | One run | One run | One run | One run | One run | One run |
 | Hard and expert | Three runs on the rebuilt tiers | Three runs on the pilot tiers; not run on the rebuilt tiers | One run on the rebuilt tiers | Three runs on the rebuilt tiers | One run on the rebuilt tiers | One run on the rebuilt tiers | One run on the rebuilt tiers | Three runs on the rebuilt tiers |
 
-All 75 hard and expert solver transcripts of each Claude model passed the audit. Both judges gave the same tier scores for
-every model but two (for Qwen 3.8 27B's second run they differ on one core memo, which moves no figure in the tables
+All 75 hard and expert solver transcripts of each Claude model passed the audit. Both judges gave the same tier scores
+for every model but one (for Qwen 3.8 27B's second run they differ on one core memo, which moves no figure in the tables
 above; for Inkling 2 Mini they differ on one core Save memo, with which its Save score is 7 with the judge of record, as
 shown, and 6 with the second judge, and its overall 6.1 and 6.0 before rounding; for Muse Ember 1.1 they differ on one
-core Insurance advice answer, which moves no figure in the tables above). The two are DeepSeek V4.1 Flash and Kimi K3.1.
-For DeepSeek V4.1 Flash the judges differ on two core advice answers, one in personal tax and one in corporate tax,
-which the second judge passed and the judge of record did not. Its core tier is 54 with the judge of record, as shown,
-and 55 with the second judge, its personal tax score 10 and 11, and its overall 17 with both. For Kimi K3.1 they differ
-on three core items: two Save memos, which the judge of record passed and the second judge did not, and one Insurance
-advice answer, which the second judge passed and the judge of record did not. Its core tier is 63 with the judge of
-record, as shown, and 62 with the second judge; its hard and expert tiers, its five domain scores and its overall of 27
-are the same with both.
+core Insurance advice answer, which moves no figure in the tables above). The one is Kimi K3.1. For DeepSeek V4.1 Flash,
+as shown, the two judges give the same pass or fail on every core answer, and its hard and expert tiers held no written
+answer for a judge to mark; for its earlier version they differed on two core advice answers (core tier 54 and 55,
+overall 17 with both). For Kimi K3.1 they differ on three core items: two Save memos, which the judge of record passed
+and the second judge did not, and one Insurance advice answer, which the second judge passed and the judge of record did
+not. Its core tier is 63 with the judge of record, as shown, and 62 with the second judge; its hard and expert tiers,
+its five domain scores and its overall of 27 are the same with both.
 
 This paragraph does not cover GPT-6.3 Astra: its transcripts were not audited and neither of these two judges marked
 its work (see its note under the tables and the limits below).
@@ -236,19 +237,21 @@ its work (see its note under the tables and the limits below).
   and 6 of its 429 question replies reached that limit, every item got an answer and all 20 cases finished, and it
   scored 17 (core 52, hard 9, expert 6), again with no hard or expert case right. On this evidence the 16,000-token
   limit is not what holds its score down. Its hard and expert tiers are one run, not three.
-- **DeepSeek V4.1 Flash reached the 16,000-token step limit in much of its work, and with a larger limit it finished
-  its cases and scored 21.** It reasons before every reply, here at its default setting, and a reply that reaches the
-  limit while still reasoning holds neither text nor a tool call. In the hard and expert tiers 387 of its 1,054 agent
-  steps reached the limit and 19 of its 20 cases ended when ten replies in a row did (1 finished), so 99 of the 113
-  case deliverables have no answer; 51 of its 60 question replies reached the limit, and a short second request with
-  reasoning off then gave an answer for each. In the core tier 10 of its 67 agentic shards ended the same way and 68
-  of its 369 text replies reached the limit, each answered by the second request. We ran it a second time with 64,000
-  tokens a step, which is outside the conditions of the tables above: all 20 cases finished and every item got an
+- **DeepSeek V4.1 Flash reached the 16,000-token step limit in much of its work, and with a larger limit its earlier
+  version finished its cases and scored 21.** It reasons before every reply, here at its default setting, and a reply
+  that reaches the limit while still reasoning holds neither text nor a tool call. In the hard and expert tiers 340 of
+  its 904 agent steps reached the limit and all 20 of its cases ended when ten replies in a row did, so 108 of the 113
+  case deliverables have no answer; 34 of its 60 question replies reached the limit, and a short second request with
+  reasoning off then gave an answer for each. In the core tier 17 of its 67 agentic shards ended the same way and 45 of
+  its 369 text replies reached the limit, each answered by the second request. The host's earlier version of the model
+  (`morph-dsv41flash-1017`), shown in these tables until 16 December 2026, scored 17 as well under the same conditions
+  (core 54, hard 9, expert 6); 19 of its 20 cases ended the same way. We ran that earlier version a second time with
+  64,000 tokens a step, which is outside the conditions of the tables above: all 20 cases finished and every item got an
   answer, the share of answer fields right in the cases rose from 16 to 79 in the hard tier and from 3 to 69 in the
-  expert tier, 1 of the 10 hard cases was fully right, and it scored 21 (core 58, hard 16, expert 4). So for this
-  model the 16,000-token limit does hold its case work back. With the larger limit most of each case is right, and
-  still only one case is right in full. Its hard and expert tiers are one run, not three, and it was run through a
-  third-party host, not through DeepSeek's own API.
+  expert tier, 1 of the 10 hard cases was fully right, and it scored 21 (core 58, hard 16, expert 4). So for this model
+  the 16,000-token limit does hold its case work back. With the larger limit most of each case is right, and still only
+  one case is right in full. The version shown has not been run with the larger limit. Its hard and expert tiers are one
+  run, not three, and it was run through a third-party host, not through DeepSeek's own API.
 - **Kimi K3.1 finished nearly all of its work inside the limits and had one of the 20 cases right in full.** It
   reasons before every reply, here at its default setting, and almost never reached the 16,000-token limit of a step:
   3 of its 1,944 agent steps and 8 of its 429 question replies did, and a short second request with reasoning off gave
