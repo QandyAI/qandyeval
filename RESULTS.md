@@ -443,6 +443,7 @@ right in all three runs. The first run (15 November: overall 2, core 10) is in t
 - Qwen 3.8 27B (second run), text replies cut before their answer: 55 of 369 in the core tier (12 at the 6,000-token limit, 41 with the stream ended, most after about 30 minutes, 2 stopped without an answer) and 79 of 180 in the three hard and expert runs (45 at the token limit, 34 with the stream ended). For these the runner asks once for the answer in a short second request; 4 of the 55 core answers were fully right, against 87 of the 314 complete ones.
 - For Qwen 3.8 27B's second run the two judges differ on one core Save memo, which the judge of record did not pass and the second judge did: its core Save score is 20 with the judge of record, as shown, and 23 with the second judge; no tier or overall figure changes.
 - 9 live paper-trading items in the core sample are not run yet and are left out of every score.
+- Core set version (19 December 2026): every core-tier figure above was run and graded on the core set as first frozen. Set version 2026-12-19 corrects two kinds of Hong Kong form item: the Form 2 items now show the code lists the form prints, and the BIR51 items accept both readings of box 115. One of these items is in the core sample. The figures are left as graded; the correction could change any overall score by at most 0.06 (see "Limits of these results" in the [README](README.md)).
 
 ## First results on the pilot hard and expert tiers (15 November 2026)
 

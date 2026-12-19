@@ -201,6 +201,12 @@ its work (see its note under the tables and the limits below).
   November but could not be read a second time in the last round, because the site refused automated access; one
   Korean corporate-tax point rests on a court ruling, with no tax-authority text on today's wording read; and in three
   cases a convention given to the solver departs from the law on purpose, with the keys following the convention.
+- **Two kinds of core-tier form item were corrected on 19 December 2026.** The Hong Kong employees' compensation Form 2
+  items ask for the form's codes but did not show the code lists that the real form prints beside its tick boxes; one
+  of them is in the core sample. The Hong Kong profits-tax return (BIR51) items, none of them in the core sample, did
+  not say whether box 115 counts the employer's MPF contributions. Set version 2026-12-19 shows the code lists and
+  accepts both readings of box 115. The published scores were run on the earlier version and are left as graded; the
+  correction could change any model's overall score by at most 0.06.
 - **One core-tier table is out of date.** A table of Hong Kong profits-tax return due dates in the core tier predates
   two circulars of July and October 2026. It is listed for correction; the core scores are left as graded.
 - **Qwen 3.8 27B was not run on the rebuilt hard and expert tiers.** Its hard and expert figures (0 and 0) are from the
