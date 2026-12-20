@@ -9,26 +9,26 @@ covers five domains in nine jurisdictions, and every answer is graded against an
 It is built by [QANDY](https://qandy.ai), the company behind QANDY SAVE and the QANDY 2.0 model.
 Results are also shown at [qandy.ai/qandyeval](https://qandy.ai/qandyeval/).
 
-## Results (17 November 2026; Qwen 4 35B-A3B added 6 December 2026, Inkling 2 Mini 8 December 2026 and its second and third runs 14 December 2026, Muse Ember 1.1 9 December 2026, DeepSeek V4.1 Flash 11 December 2026 and its newer version 16 December 2026, Kimi K3.1 13 December 2026, GPT-6.3 Astra 14 December 2026)
+## Results (17 November 2026; Qwen 4 35B-A3B added 6 December 2026, Inkling 2 Mini 8 December 2026 and its second and third runs 14 December 2026, Muse Ember 1.1 9 December 2026, DeepSeek V4.1 Flash 11 December 2026 and its newer version 16 December 2026, Kimi K3.1 13 December 2026, GPT-6.3 Astra 14 December 2026, Muse Glimmer 1.5 30B 20 December 2026)
 
 Overall score, 0 to 100. Higher is better.
 
-| Domain | Claude Fable 5.2 | Claude Opus 5.5 | Qwen 3.8 27B* | Qwen 4 35B-A3B, 4-bit† | Inkling 2 Mini‡ | Muse Ember 1.1§ | DeepSeek V4.1 Flash¶ | Kimi K3.1‖ | GPT-6.3 Astra# |
-|---|---|---|---|---|---|---|---|---|---|
-| Personal tax | 52 | 50 | 4 | 3 | 3 | 10 | 6 | 29 | 65 |
-| Corporate tax & accounting | 58 | 42 | 4 | 4 | 4 | 21 | 20 | 38 | 42 |
-| Save | 35 | 34 | 4 | 6 | 7 | 8 | 15 | 20 | 34–49 |
-| Trading | 74 | 66 | 7 | 7 | 11 | 32 | 28 | 30 | 85 |
-| Insurance | 59 | 34 | 6 | 6 | 7 | 12 | 15 | 17 | 47 |
-| **Overall** | **56** | **45** | **5** | **5** | **6** | **16** | **17** | **27** | **55–58** |
+| Domain | Claude Fable 5.2 | Claude Opus 5.5 | Qwen 3.8 27B* | Qwen 4 35B-A3B, 4-bit† | Inkling 2 Mini‡ | Muse Ember 1.1§ | DeepSeek V4.1 Flash¶ | Kimi K3.1‖ | GPT-6.3 Astra# | Muse Glimmer 1.5 30B, 4-bit\*\* |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Personal tax | 52 | 50 | 4 | 3 | 3 | 10 | 6 | 29 | 65 | 4 |
+| Corporate tax & accounting | 58 | 42 | 4 | 4 | 4 | 21 | 20 | 38 | 42 | 6 |
+| Save | 35 | 34 | 4 | 6 | 7 | 8 | 15 | 20 | 34–49 | 9 |
+| Trading | 74 | 66 | 7 | 7 | 11 | 32 | 28 | 30 | 85 | 13 |
+| Insurance | 59 | 34 | 6 | 6 | 7 | 12 | 15 | 17 | 47 | 8 |
+| **Overall** | **56** | **45** | **5** | **5** | **6** | **16** | **17** | **27** | **55–58** | **7** |
 
 By tier:
 
-| Tier (weight) | Claude Fable 5.2 | Claude Opus 5.5 | Qwen 3.8 27B* | Qwen 4 35B-A3B, 4-bit† | Inkling 2 Mini‡ | Muse Ember 1.1§ | DeepSeek V4.1 Flash¶ | Kimi K3.1‖ | GPT-6.3 Astra# |
-|---|---|---|---|---|---|---|---|---|---|
-| Core (20%) | 90 | 85 | 24 | 22 | 28 | 51 | 50 | 63 | 90 |
-| Hard (50%) | 56 | 42 | 0 | 1 | 1 | 10 | 9 | 21 | 51–57 |
-| Expert (30%) | 32 | 24 | 0 | 0 | 0 | 4 | 8 | 14 | 38 |
+| Tier (weight) | Claude Fable 5.2 | Claude Opus 5.5 | Qwen 3.8 27B* | Qwen 4 35B-A3B, 4-bit† | Inkling 2 Mini‡ | Muse Ember 1.1§ | DeepSeek V4.1 Flash¶ | Kimi K3.1‖ | GPT-6.3 Astra# | Muse Glimmer 1.5 30B, 4-bit\*\* |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Core (20%) | 90 | 85 | 24 | 22 | 28 | 51 | 50 | 63 | 90 | 36 |
+| Hard (50%) | 56 | 42 | 0 | 1 | 1 | 10 | 9 | 21 | 51–57 | 0 |
+| Expert (30%) | 32 | 24 | 0 | 0 | 0 | 4 | 8 | 14 | 38 | 0 |
 
 \* Qwen 3.8 27B has not been run on the rebuilt hard and expert tiers. Its figures are its core tier and its result on
 the pilot hard and expert tiers, where it had no item right in all three runs.
@@ -78,6 +78,13 @@ both passes give it. With one pass it had 3 of the 10 hard cases right in all th
 2 of the 10 expert cases and 46 of the 60 hard and expert questions. We checked that it ran the same frozen sets,
 samples and grading code (their fingerprints match ours) and that its scores follow from its reported counts; we
 have not seen its answers, its transcripts or its judges' notes.
+
+\*\* Muse Glimmer 1.5 30B was run as a 4-bit build (the INT4-Q4_K GGUF) on one RTX 3090 Ti with llama.cpp, with its
+reasoning set to "low", the lowest setting its chat template allows: these are the scores of that build, not of the
+full-precision model. It was run three times on the rebuilt hard and expert tiers, where no reply reached the
+16,000-token limit of a step. It had no hard or expert case right in any run and none of the 60 hard and expert
+questions right in all three (0, 2 and 2 in the single runs). Its letters and advice answers have so far been marked by
+one of the two judges; the judge of record marks them on 21 December 2026 (see below).
 
 The hard and expert tiers were rebuilt on fresh cases and replace the pilot set of the first results (15 November),
 on which Claude Fable 5.2 had 67 and Claude Opus 5.5 had 37. Full tables, split into agentic tasks and text questions,
@@ -155,12 +162,12 @@ accounts, people, companies and reference numbers are simulated. Nothing is subm
 
 How each model was run for the results above:
 
-| | Claude Fable 5.2, Claude Opus 5.5 | Qwen 3.8 27B | Qwen 4 35B-A3B, 4-bit | Inkling 2 Mini | Muse Ember 1.1 | DeepSeek V4.1 Flash | Kimi K3.1 | GPT-6.3 Astra |
-|---|---|---|---|---|---|---|---|---|
-| Access | Agent with file and shell tools, extra-high reasoning effort | Hosted OpenAI-compatible API, driven by the agent loop in [`runners/`](runners/) | The UD-Q4_K_XL GGUF served by llama.cpp on one RTX 3090 Ti (24 GB), driven by the agent loop in [`runners/`](runners/) with its loop guard | Core tier: the published weights served by vLLM on a rented GPU. Hard and expert tiers: the UD-Q4_K_XL GGUF served by llama.cpp on one RTX 3090 Ti (24 GB) for the cases of all three runs, for 28 of the 60 questions of the first run (the other 32 were answered on the rented GPU) and for all questions of runs two and three. Driven by the agent loop in [`runners/`](runners/) with its loop guard | Meta's API (OpenAI-compatible), driven by the agent loop in [`runners/`](runners/) with its loop guard | A hosted OpenAI-compatible API (Morph), driven by the agent loop in [`runners/`](runners/) with its loop guard | A hosted OpenAI-compatible API (Morph), driven by the agent loop in [`runners/`](runners/) with its loop guard; agentic work sent one shard at a time, each request held back to the host's limit on input tokens a minute | Agent with its own file and shell tools in a cloud sandbox, extra-high reasoning effort; the simulated systems reached through a local relay |
-| Limits | None beyond the run rules | 120 steps per core shard, 200 per case, 16,000 tokens a step, at most 4 page images per request (a limit of the service); reasoning off, because the service cannot cap it; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; thinking off; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; reasoning set to "none", its lowest setting, at which it still writes reasoning; temperature 1.0; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; the model's default reasoning (nothing was sent about it), which the API does not return; temperature 0; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; the model's default reasoning (nothing was sent about it); temperature 0; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; the model's default reasoning (nothing was sent about it); temperature 0; text questions answered with the working written in the reply | None beyond the run rules; whether they were kept was not audited |
-| Core tier | One run | One run | One run | One run | One run | One run | One run | One run |
-| Hard and expert | Three runs on the rebuilt tiers | Three runs on the pilot tiers; not run on the rebuilt tiers | One run on the rebuilt tiers | Three runs on the rebuilt tiers | One run on the rebuilt tiers | One run on the rebuilt tiers | One run on the rebuilt tiers | Three runs on the rebuilt tiers |
+| | Claude Fable 5.2, Claude Opus 5.5 | Qwen 3.8 27B | Qwen 4 35B-A3B, 4-bit | Inkling 2 Mini | Muse Ember 1.1 | DeepSeek V4.1 Flash | Kimi K3.1 | GPT-6.3 Astra | Muse Glimmer 1.5 30B, 4-bit |
+|---|---|---|---|---|---|---|---|---|---|
+| Access | Agent with file and shell tools, extra-high reasoning effort | Hosted OpenAI-compatible API, driven by the agent loop in [`runners/`](runners/) | The UD-Q4_K_XL GGUF served by llama.cpp on one RTX 3090 Ti (24 GB), driven by the agent loop in [`runners/`](runners/) with its loop guard | Core tier: the published weights served by vLLM on a rented GPU. Hard and expert tiers: the UD-Q4_K_XL GGUF served by llama.cpp on one RTX 3090 Ti (24 GB) for the cases of all three runs, for 28 of the 60 questions of the first run (the other 32 were answered on the rented GPU) and for all questions of runs two and three. Driven by the agent loop in [`runners/`](runners/) with its loop guard | Meta's API (OpenAI-compatible), driven by the agent loop in [`runners/`](runners/) with its loop guard | A hosted OpenAI-compatible API (Morph), driven by the agent loop in [`runners/`](runners/) with its loop guard | A hosted OpenAI-compatible API (Morph), driven by the agent loop in [`runners/`](runners/) with its loop guard; agentic work sent one shard at a time, each request held back to the host's limit on input tokens a minute | Agent with its own file and shell tools in a cloud sandbox, extra-high reasoning effort; the simulated systems reached through a local relay | The INT4-Q4_K GGUF served by llama.cpp on one RTX 3090 Ti (24 GB), driven by the agent loop in [`runners/`](runners/) with its loop guard |
+| Limits | None beyond the run rules | 120 steps per core shard, 200 per case, 16,000 tokens a step, at most 4 page images per request (a limit of the service); reasoning off, because the service cannot cap it; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; thinking off; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; reasoning set to "none", its lowest setting, at which it still writes reasoning; temperature 1.0; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; the model's default reasoning (nothing was sent about it), which the API does not return; temperature 0; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; the model's default reasoning (nothing was sent about it); temperature 0; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; the model's default reasoning (nothing was sent about it); temperature 0; text questions answered with the working written in the reply | None beyond the run rules; whether they were kept was not audited | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; reasoning set to "low", the lowest setting its chat template allows (it cannot be switched off); temperature 0; text questions answered with the working written in the reply |
+| Core tier | One run | One run | One run | One run | One run | One run | One run | One run | One run |
+| Hard and expert | Three runs on the rebuilt tiers | Three runs on the pilot tiers; not run on the rebuilt tiers | One run on the rebuilt tiers | Three runs on the rebuilt tiers | One run on the rebuilt tiers | One run on the rebuilt tiers | One run on the rebuilt tiers | Three runs on the rebuilt tiers | Three runs on the rebuilt tiers |
 
 All 75 hard and expert solver transcripts of each Claude model passed the audit. Both judges gave the same tier scores
 for every model but one (for Qwen 3.8 27B's second run they differ on one core memo, which moves no figure in the tables
@@ -176,6 +183,12 @@ its five domain scores and its overall of 27 are the same with both.
 
 This paragraph does not cover GPT-6.3 Astra: its transcripts were not audited and neither of these two judges marked
 its work (see its note under the tables and the limits below).
+
+Nor does it cover Muse Glimmer 1.5 30B, whose work has so far been marked by one judge: its 46 core memos and advice
+answers and its 60 case letters by Claude Opus 5.5, the second judge, with the same prompt. Claude Fable 5.2, the judge
+of record, marks the same answers on 21 December 2026, and the column will be changed if its figures differ. Only its
+core tier can change: no case had its other deliverables right in any run, and the hard and expert questions are graded
+by code, so its hard and expert tiers are 0 whatever the verdicts on its letters.
 
 ## Limits of these results
 
@@ -269,6 +282,14 @@ its work (see its note under the tables and the limits below).
   each request held back to the host's limit on input tokens a minute and, when the host plan's daily allowance was
   used up, until it was renewed; nothing the model is shown differs. Its hard and expert tiers are one run, not three,
   and it was run through a third-party host, not through its maker's own API.
+- **Muse Glimmer 1.5 30B was run as a 4-bit build on a consumer card, and one judge has marked it so far.** Its scores
+  are those of the INT4-Q4_K GGUF with its reasoning set to "low", the lowest setting its chat template allows, not of
+  the full-precision model. It finished nearly all of its work inside the limits: all 67 core shards and all 60 case
+  runs finished, 3 of its 1,301 core agent steps and 2 of its 369 core text replies reached the 16,000-token limit, and
+  no agent step or question reply in the hard and expert tiers did. The share of answer fields right in the cases
+  was 55 in the hard tier and 55 in the expert tier, and no case was right in full in any run. Its memos, advice answers
+  and letters were marked by Claude Opus 5.5 alone; Claude Fable 5.2 marks them on 21 December 2026, and only its core
+  tier can change.
 - **Qwen 3.8 27B was run a second time** on 16 and 17 November, after fixes to the agent loop: the model is now told its
   step limit and which pages left view, and a reply cut at the token limit is recovered. It had 16,000 tokens a step
   instead of 6,000, and wrote its working in the reply for text questions. Its overall went from 2 to 5 and its core
