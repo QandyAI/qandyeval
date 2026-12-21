@@ -5,7 +5,6 @@ A hard or expert item counts only when it is fully correct in all three runs; th
 Muse Ember 1.1, DeepSeek V4.1 Flash and Kimi K3.1 have one run of each tier (see their sections).
 GPT-6.3 Astra's figures are not on the same footing as the others: its run was not audited and its letters and advice
 answers were marked by other judges, in two passes whose range is shown (see its section).
-Muse Glimmer 1.5 30B's letters and advice answers have so far been marked by one of the two judges (see its section).
 
 The hard and expert tiers below are the rebuilt set: 20 cases (two per domain at each level) and 60 questions, on cases
 and questions no run had seen. They replace the pilot set of the first results (15 November), which are kept at the end
@@ -384,16 +383,13 @@ Counts, three runs: hard cases right in all three 3 or 4 of 10, expert cases 2 o
 questions 13 of 20. Case deliverables right over the three runs: 289 or 291 of 339.
 Share of answer fields right (partial credit, not the score): hard cases 95, expert cases 97.
 
-## Muse Glimmer 1.5 30B, 4-bit (rebuilt hard and expert tiers, three runs; one judge so far)
+## Muse Glimmer 1.5 30B, 4-bit (rebuilt hard and expert tiers, three runs)
 
 A 4-bit build (the INT4-Q4_K GGUF) on one RTX 3090 Ti with llama.cpp, with its reasoning set to "low", the lowest
 setting its chat template allows: these are the scores of that build, not of the full-precision model. Its hard and
 expert tiers are three runs. Run from 18 to 20 December 2026: the core tier on 18 and 19 December, the hard and expert
 tiers on 19 and 20 December. No reply in its hard and expert tiers reached the 16,000-token limit of a step. Its core
-memos and advice answers and its case letters were marked by Claude Opus 5.5, the second judge of the other sections,
-with the same prompt. Claude Fable 5.2, the judge of record, marks the same answers on 21 December 2026, and this
-section will be changed if its figures differ. Only the core tier can change: no case had its other deliverables right
-in any run, and the questions are graded by code.
+memos and advice answers and its case letters were marked by both judges, and every score below is the same with both.
 
 ### Combined (0.6 x agentic + 0.4 x text)
 
@@ -430,7 +426,7 @@ in any run, and the questions are graded by code.
 
 Counts, three runs: hard cases right in all three 0 of 10 (none in any run), expert cases 0 of 10 (none in any run),
 hard questions 0 of 40 (0, 2 and 2 in the single runs), expert questions 0 of 20 (none in any run).
-Share of answer fields right (partial credit, not the score): hard cases 55, expert cases 55.
+Share of answer fields right (partial credit, not the score): hard cases 55, expert cases 56 (55 with the second judge).
 
 ## Qwen 3.8 27B (core tier, and the pilot hard and expert tiers)
 
@@ -489,7 +485,7 @@ right in all three runs. The first run (15 November: overall 2, core 10) is in t
 - For Kimi K3.1 the two judges differ on three core items. Two Save memos the judge of record passed and the second judge did not: its core Save agentic score is 35 with the judge of record, as shown, and 26 with the second judge, and its core Save combined score 50 and 45. One Insurance advice answer the second judge passed and the judge of record did not: its core Insurance text score is 42 and 44, and its core Insurance combined score 58 and 59. Its core agentic score is 62 and 61 and its core combined score 63 and 62, and its overall agentic Save score 7 and 5; no hard or expert figure and no combined overall figure changes, and its overall is 27 with both.
 - GPT-6.3 Astra: fresh solvers, one per blind shard, as agents with file and shell tools at extra-high reasoning effort in a cloud sandbox, run on 14 December 2026; core tier one run, hard and expert tiers three runs. The simulated systems were reached through a local relay. The run's report says that "offline code ran in a Bubblewrap/seccomp sandbox instead of Docker" and that Docker equivalence was not verified. No transcript audit was made. Letters and advice answers: two passes of GPT-6.2 Astra at extra-high reasoning effort against the fixed criteria; all other outputs by the benchmark's grading code. The fingerprints of the frozen sets, the samples and the frozen grading code equal those of the other runs. We have not seen its answers, its transcripts or its judges' notes; the figures are those of its scorecard, whose arithmetic we checked.
 - Muse Glimmer 1.5 30B, 4-bit: the INT4-Q4_K GGUF of `meta-models/Muse-Glimmer-1.5-30B-GGUF` (revision 916bf4e6) with its vision projector and no draft model, served by llama.cpp's llama-server (built from master, a4e65a8) on one RTX 3090 Ti (24 GB; a 393,216-token q8_0 cache shared by 4 slots), driven by the agent loop in `runners/` with its loop guard; reasoning_effort "low" (the lowest setting its chat template allows; it cannot be switched off), temperature 0, seed 1 (seeds 2 and 3 in hard and expert runs two and three); 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply, one reply each. Core tier one run (18 and 19 December 2026), hard and expert tiers three runs (19 and 20 December 2026), up to three agentic shards at a time. All 67 core shards and all 20 case shards of each run finished. Agent steps at the token limit: 3 of 1,301 in the core tier and none of 1,735 in the cases. Text replies at the token limit: 2 of 369 in the core tier and none of 180 in the hard and expert tiers; for these 2 the runner asks once for the answer in a short second request, which gave an answer for neither, so 2 core questions have no answer. In run three a network outage cut off three corporate-tax cases, which were restarted from clean copies, and one question, which was asked again.
-- For Muse Glimmer 1.5 30B one judge has marked so far: Claude Opus 5.5, the second judge of the other models, with the same prompt (`docs/JUDGE_PROMPT.md`), marked its 46 core memos and advice answers (it passed 2) and its 60 case letters. Claude Fable 5.2, the judge of record, marks the same answers on 21 December 2026, and its section will be changed if its figures differ. Only the core tier can change: no case had all its other deliverables right in any run, and the 60 hard and expert questions are graded by code.
+- For Muse Glimmer 1.5 30B the two judges give the same pass or fail on all 46 core memos and advice answers (both pass the same 2), and all its tables are the same with both. Claude Opus 5.5, the second judge, marked its answers on 20 December 2026, when the section was first published, and Claude Fable 5.2, the judge of record, on 21 December 2026, with the same prompt (`docs/JUDGE_PROMPT.md`).
 - Qwen 3.8 27B (second run, core tier and pilot tiers): hosted OpenAI-compatible API with the agent loop in `runners/`; 120 steps per core shard, 200 per case shard, 16,000 tokens a step, at most 4 page images per request, reasoning off (the service cannot cap it), temperature 0, seeds 1, 2 and 3 for the three hard and expert runs; text questions with the working written in the reply, 6,000 tokens. 18 of its 67 core shards and 8 of its 30 case shards stopped at the step limit (27 of 30 in the first run). The run was paused for 18 hours; the 18 shards it cut off were restarted from clean copies.
 - Qwen 3.8 27B (second run), text replies cut before their answer: 55 of 369 in the core tier (12 at the 6,000-token limit, 41 with the stream ended, most after about 30 minutes, 2 stopped without an answer) and 79 of 180 in the three hard and expert runs (45 at the token limit, 34 with the stream ended). For these the runner asks once for the answer in a short second request; 4 of the 55 core answers were fully right, against 87 of the 314 complete ones.
 - For Qwen 3.8 27B's second run the two judges differ on one core Save memo, which the judge of record did not pass and the second judge did: its core Save score is 20 with the judge of record, as shown, and 23 with the second judge; no tier or overall figure changes.

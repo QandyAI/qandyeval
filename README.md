@@ -83,8 +83,7 @@ have not seen its answers, its transcripts or its judges' notes.
 reasoning set to "low", the lowest setting its chat template allows: these are the scores of that build, not of the
 full-precision model. It was run three times on the rebuilt hard and expert tiers, where no reply reached the
 16,000-token limit of a step. It had no hard or expert case right in any run and none of the 60 hard and expert
-questions right in all three (0, 2 and 2 in the single runs). Its letters and advice answers have so far been marked by
-one of the two judges; the judge of record marks them on 21 December 2026 (see below).
+questions right in all three (0, 2 and 2 in the single runs).
 
 The hard and expert tiers were rebuilt on fresh cases and replace the pilot set of the first results (15 November),
 on which Claude Fable 5.2 had 67 and Claude Opus 5.5 had 37. Full tables, split into agentic tasks and text questions,
@@ -184,11 +183,9 @@ its five domain scores and its overall of 27 are the same with both.
 This paragraph does not cover GPT-6.3 Astra: its transcripts were not audited and neither of these two judges marked
 its work (see its note under the tables and the limits below).
 
-Nor does it cover Muse Glimmer 1.5 30B, whose work has so far been marked by one judge: its 46 core memos and advice
-answers and its 60 case letters by Claude Opus 5.5, the second judge, with the same prompt. Claude Fable 5.2, the judge
-of record, marks the same answers on 21 December 2026, and the column will be changed if its figures differ. Only its
-core tier can change: no case had its other deliverables right in any run, and the hard and expert questions are graded
-by code, so its hard and expert tiers are 0 whatever the verdicts on its letters.
+For Muse Glimmer 1.5 30B, whose letters and advice answers the second judge marked on 20 December 2026 and the judge of
+record on 21 December 2026, the two judges give the same pass or fail on all 46 core memos and advice answers, and every
+figure in the tables above is the same with both.
 
 ## Limits of these results
 
@@ -282,14 +279,12 @@ by code, so its hard and expert tiers are 0 whatever the verdicts on its letters
   each request held back to the host's limit on input tokens a minute and, when the host plan's daily allowance was
   used up, until it was renewed; nothing the model is shown differs. Its hard and expert tiers are one run, not three,
   and it was run through a third-party host, not through its maker's own API.
-- **Muse Glimmer 1.5 30B was run as a 4-bit build on a consumer card, and one judge has marked it so far.** Its scores
+- **Muse Glimmer 1.5 30B was run as a 4-bit build on a consumer card.** Its scores
   are those of the INT4-Q4_K GGUF with its reasoning set to "low", the lowest setting its chat template allows, not of
   the full-precision model. It finished nearly all of its work inside the limits: all 67 core shards and all 60 case
   runs finished, 3 of its 1,301 core agent steps and 2 of its 369 core text replies reached the 16,000-token limit, and
   no agent step or question reply in the hard and expert tiers did. The share of answer fields right in the cases
-  was 55 in the hard tier and 55 in the expert tier, and no case was right in full in any run. Its memos, advice answers
-  and letters were marked by Claude Opus 5.5 alone; Claude Fable 5.2 marks them on 21 December 2026, and only its core
-  tier can change.
+  was 55 in the hard tier and 56 in the expert tier, and no case was right in full in any run.
 - **Qwen 3.8 27B was run a second time** on 16 and 17 November, after fixes to the agent loop: the model is now told its
   step limit and which pages left view, and a reply cut at the token limit is recovered. It had 16,000 tokens a step
   instead of 6,000, and wrote its working in the reply for text questions. Its overall went from 2 to 5 and its core
