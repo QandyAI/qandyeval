@@ -9,26 +9,26 @@ covers five domains in nine jurisdictions, and every answer is graded against an
 It is built by [QANDY](https://qandy.ai), the company behind QANDY SAVE and the QANDY 2.0 model.
 Results are also shown at [qandy.ai/qandyeval](https://qandy.ai/qandyeval/).
 
-## Results (17 November 2026; Qwen 4 35B-A3B added 6 December 2026, Inkling 2 Mini 8 December 2026 and its second and third runs 14 December 2026, Muse Ember 1.1 9 December 2026, DeepSeek V4.1 Flash 11 December 2026 and its newer version 16 December 2026, Kimi K3.1 13 December 2026, GPT-6.3 Astra 14 December 2026, Muse Glimmer 1.5 30B 20 December 2026, Claude Opus 5.6 25 December 2026)
+## Results (17 November 2026; Qwen 4 35B-A3B added 6 December 2026, Inkling 2 Mini 8 December 2026 and its second and third runs 14 December 2026, Muse Ember 1.1 9 December 2026, DeepSeek V4.1 Flash 11 December 2026 and its newer version 16 December 2026, Kimi K3.1 13 December 2026, GPT-6.3 Astra 14 December 2026 and its marks by the judges of the other columns 25 December 2026, Muse Glimmer 1.5 30B 20 December 2026, Claude Opus 5.6 25 December 2026)
 
 Overall score, 0 to 100. Higher is better.
 
 | Domain | Claude Opus 5.6 | Claude Fable 5.2 | Claude Opus 5.5 | Qwen 3.8 27B* | Qwen 4 35B-A3B, 4-bit† | Inkling 2 Mini‡ | Muse Ember 1.1§ | DeepSeek V4.1 Flash¶ | Kimi K3.1‖ | GPT-6.3 Astra# | Muse Glimmer 1.5 30B, 4-bit\*\* |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Personal tax | 44 | 52 | 50 | 4 | 3 | 3 | 10 | 6 | 29 | 65 | 4 |
-| Corporate tax & accounting | 75 | 58 | 42 | 4 | 4 | 4 | 21 | 20 | 38 | 42 | 6 |
-| Save | 55 | 35 | 34 | 4 | 6 | 7 | 8 | 15 | 20 | 34–49 | 9 |
+| Personal tax | 44 | 52 | 50 | 4 | 3 | 3 | 10 | 6 | 29 | 66 | 4 |
+| Corporate tax & accounting | 75 | 58 | 42 | 4 | 4 | 4 | 21 | 20 | 38 | 66 | 6 |
+| Save | 55 | 35 | 34 | 4 | 6 | 7 | 8 | 15 | 20 | 50 | 9 |
 | Trading | 74 | 74 | 66 | 7 | 7 | 11 | 32 | 28 | 30 | 85 | 13 |
 | Insurance | 60 | 59 | 34 | 6 | 6 | 7 | 12 | 15 | 17 | 47 | 8 |
-| **Overall** | **62** | **56** | **45** | **5** | **5** | **6** | **16** | **17** | **27** | **55–58** | **7** |
+| **Overall** | **62** | **56** | **45** | **5** | **5** | **6** | **16** | **17** | **27** | **63** | **7** |
 
 By tier:
 
 | Tier (weight) | Claude Opus 5.6 | Claude Fable 5.2 | Claude Opus 5.5 | Qwen 3.8 27B* | Qwen 4 35B-A3B, 4-bit† | Inkling 2 Mini‡ | Muse Ember 1.1§ | DeepSeek V4.1 Flash¶ | Kimi K3.1‖ | GPT-6.3 Astra# | Muse Glimmer 1.5 30B, 4-bit\*\* |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Core (20%) | 93 | 90 | 85 | 24 | 22 | 28 | 51 | 50 | 63 | 90 | 36 |
-| Hard (50%) | 64 | 56 | 42 | 0 | 1 | 1 | 10 | 9 | 21 | 51–57 | 0 |
-| Expert (30%) | 38 | 32 | 24 | 0 | 0 | 0 | 4 | 8 | 14 | 38 | 0 |
+| Core (20%) | 93 | 90 | 85 | 24 | 22 | 28 | 51 | 50 | 63 | 91 | 36 |
+| Hard (50%) | 64 | 56 | 42 | 0 | 1 | 1 | 10 | 9 | 21 | 63 | 0 |
+| Expert (30%) | 38 | 32 | 24 | 0 | 0 | 0 | 4 | 8 | 14 | 44 | 0 |
 
 Claude Opus 5.6 was run on 24 and 25 December 2026 in the same way as the other two Claude models. Two things differ.
 The hard and expert cases were hardened on rules that Claude Fable 5.2 and Claude Opus 5.5 got wrong, not on its own
@@ -73,16 +73,16 @@ back to the host's limit on input tokens a minute, which changes nothing the mod
 cases; the two it did not finish, both in corporate tax, left 9 of the 113 case deliverables without an answer. It had
 1 of the 10 hard cases fully right, no expert case, and 22 of the 60 hard and expert questions.
 
-\# GPT-6.3 Astra's figures are not on the same footing as the other columns. It was run in a cloud sandbox, as an agent
-with its own tools at extra-high reasoning effort, on the same frozen core sample and the same rebuilt hard and expert
-tiers, three runs. Its solver transcripts were not put through the transcript audit, so it is not shown that its
-solvers kept the run rules (no web, no code, no calculator). Its letters and advice answers were marked by two passes
-of GPT-6.2 Astra, a model of its own family, not by the two judges of the other columns. The two passes differ on one
-hard Save case and two core questions, and each figure is given as the range of the two; where one number is shown,
-both passes give it. With one pass it had 3 of the 10 hard cases right in all three runs, with the other 4; with both,
-2 of the 10 expert cases and 46 of the 60 hard and expert questions. We checked that it ran the same frozen sets,
-samples and grading code (their fingerprints match ours) and that its scores follow from its reported counts; we
-have not seen its answers, its transcripts or its judges' notes.
+\# GPT-6.3 Astra's run was not audited, so its figures are not on the same footing as the other columns. It was run in a
+cloud sandbox, as an agent with its own tools at extra-high reasoning effort, on the same frozen core sample and the
+same rebuilt hard and expert tiers, three runs. The run kept no session records of its solvers, so the transcript audit
+cannot be made and it is not shown that its solvers kept the run rules (no web, no code, no calculator). Its letters and
+advice answers are marked by the two judges of the other columns. Until 25 December 2026 the column showed 55–58, the
+range of two passes of GPT-6.2 Astra, a model of its own family; those passes gave half marks where a letter names an
+invoice by its amount or supplier and not by its number, and our judges gave the mark. It had 5 of the 10 hard cases, 3
+of the 10 expert cases and 46 of the 60 hard and expert questions right in all three runs. We checked that it ran the
+same frozen sets and samples, and our own grading of its answers gives the same result as its report for every item
+that is graded by code.
 
 \*\* Muse Glimmer 1.5 30B was run as a 4-bit build (the INT4-Q4_K GGUF) on one RTX 3090 Ti with llama.cpp, with its
 reasoning set to "low", the lowest setting its chat template allows: these are the scores of that build, not of the
@@ -190,8 +190,10 @@ of record, Claude Fable 5.2, is the same. The two differ on one core advice answ
 record passed and the second judge did not, and every figure in the tables above is the same with both. All 84 of its
 core transcripts passed the audit as well.
 
-These two paragraphs do not cover GPT-6.3 Astra: its transcripts were not audited and neither of these two judges marked
-its work (see its note under the tables and the limits below).
+The audit does not cover GPT-6.3 Astra, whose run kept no session records (see its note under the tables and the limits
+below). Its letters and advice answers were marked by the judge of record, Claude Fable 5.2, and by Claude Opus 5.5 as
+the second judge. The two differ on four core items, two each way, and every figure in the tables above is the same with
+both.
 
 For Muse Glimmer 1.5 30B, whose letters and advice answers the second judge marked on 20 December 2026 and the judge of
 record on 21 December 2026, the two judges give the same pass or fail on all 46 core memos and advice answers, and every
@@ -199,19 +201,16 @@ figure in the tables above is the same with both.
 
 ## Limits of these results
 
-- **GPT-6.3 Astra's column was not audited and was not marked by the judges of the other columns.** Step 3 of a
-  run and the judging in step 4, as described above, were not applied to it. No transcript audit was made of its
-  solvers, so a shard that broke the run rules would not have been found. Its letters and advice answers were marked by two passes of GPT-6.2
-  Astra instead of the judge of record and the cross-check. Those two passes differ on one hard Save case, which alone
-  moves its hard tier between 51 and 57 and its overall between 55 and 58. Claude Fable 5.2's 56 lies inside that
-  range, and Claude Opus 5.6's 62 was marked by the judges of the other columns, not by those two passes, so these
-  figures do not rank GPT-6.3 Astra against either model. The frozen sets, the sample, the grading code for forms, system
-  states and structured answers, the three runs and the scoring rules are those of the other columns.
+- **GPT-6.3 Astra's run was not audited.** Step 3 of a run, as described above, could not be applied to it: the run kept
+  no session records of its solvers, so a shard that broke the run rules would not have been found. Its 63 is therefore
+  not on the same footing as the audited columns and does not rank it against them; it is also only one point from Claude
+  Opus 5.6's 62, less than one hard case is worth. The frozen sets, the sample, the grading code, the judges, the three
+  runs and the scoring rules are those of the other columns.
 - **The hard and expert tiers are tuned against Claude Fable 5.2 and Claude Opus 5.5.** Their cases were hardened on
   rules that these two models got wrong in earlier rounds, so they are harder for them than a set written without
   looking at any model would be. The cases and questions measured here are on draws no run had seen. Claude Opus 5.6
-  took no part in that hardening, so the comparison with the two older models favours it to a degree we have not
-  measured.
+  and GPT-6.3 Astra took no part in that hardening, so the comparison with the two older Claude models favours them to a
+  degree we have not measured.
 - **Small sample at the top.** Twenty cases decide 60% of the hard and expert tiers. One hard case is worth 3 points of
   the overall score, one expert case about 2. A case missed by a single field counts as missed.
 - **The core tier is one run per model.**
