@@ -342,4 +342,6 @@ the scores above. See [citation/](citation/).
 - Three runs of the core tier for every model.
 - Live paper trading.
 
-© 2026 QANDY. All rights reserved unless a licence file says otherwise.
+## Licence
+
+© 2026 QANDY. Everything in this repository is under the [Apache License 2.0](LICENSE). The private test items are not part of it.
