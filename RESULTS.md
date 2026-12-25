@@ -1,4 +1,4 @@
-# QandyEval results, 17 November 2026 (Qwen 4 35B-A3B, 4-bit, added 6 December 2026; Inkling 2 Mini added 8 December 2026, its second and third runs 14 December 2026; Muse Ember 1.1 added 9 December 2026; DeepSeek V4.1 Flash added 11 December 2026, changed to its newer version 16 December 2026; Kimi K3.1 added 13 December 2026; GPT-6.3 Astra added 14 December 2026; Muse Glimmer 1.5 30B, 4-bit, added 20 December 2026)
+# QandyEval results, 17 November 2026 (Qwen 4 35B-A3B, 4-bit, added 6 December 2026; Inkling 2 Mini added 8 December 2026, its second and third runs 14 December 2026; Muse Ember 1.1 added 9 December 2026; DeepSeek V4.1 Flash added 11 December 2026, changed to its newer version 16 December 2026; Kimi K3.1 added 13 December 2026; GPT-6.3 Astra added 14 December 2026; Muse Glimmer 1.5 30B, 4-bit, added 20 December 2026; Claude Opus 5.6 added 25 December 2026)
 
 Scores are 0 to 100 on "fully correct". Overall = 0.2 x core + 0.5 x hard + 0.3 x expert. Combined = 0.6 x agentic + 0.4 x text.
 A hard or expert item counts only when it is fully correct in all three runs; the core tier is one run. Qwen 4 35B-A3B,
@@ -9,6 +9,45 @@ answers were marked by other judges, in two passes whose range is shown (see its
 The hard and expert tiers below are the rebuilt set: 20 cases (two per domain at each level) and 60 questions, on cases
 and questions no run had seen. They replace the pilot set of the first results (15 November), which are kept at the end
 of this file. Read "Limits of these results" in the [README](README.md) before quoting any figure.
+
+## Claude Opus 5.6
+
+Run on 24 and 25 December 2026 in the same way as the two Claude models below, three runs of the hard and expert tiers.
+Its core tier is on set version 2026-12-19 (see "Run details"). Taken alone, its three hard and expert runs would give an
+overall of 68, 70 and 67; the figures below count an item only when it is right in all three.
+
+### Combined (0.6 x agentic + 0.4 x text)
+
+| Domain | Core | Hard | Expert | Overall |
+|---|---|---|---|---|
+| Personal tax | 92 | 45 | 10 | 44 |
+| Corporate tax & accounting | 96 | 70 | 70 | 75 |
+| Save | 77 | 55 | 40 | 55 |
+| Trading | 98 | 90 | 30 | 74 |
+| Insurance | 92 | 60 | 40 | 60 |
+| **All** | 93 | 64 | 38 | **62** |
+
+### Agentic tasks only
+
+| Domain | Core | Hard | Expert | Overall |
+|---|---|---|---|---|
+| Personal tax | 90 | 50 | 0 | 43 |
+| Corporate tax & accounting | 95 | 50 | 50 | 59 |
+| Save | 70 | 50 | 50 | 54 |
+| Trading | 100 | 100 | 0 | 70 |
+| Insurance | 96 | 50 | 0 | 44 |
+| **All** | 92 | 60 | 20 | **54** |
+
+### Text questions only
+
+| Domain | Core | Hard | Expert | Overall |
+|---|---|---|---|---|
+| Personal tax | 95 | 38 | 25 | 45 |
+| Corporate tax & accounting | 97 | 100 | 100 | 99 |
+| Save | 89 | 62 | 25 | 57 |
+| Trading | 96 | 75 | 75 | 79 |
+| Insurance | 87 | 75 | 100 | 85 |
+| **All** | 93 | 70 | 65 | **73** |
 
 ## Claude Fable 5.2
 
@@ -82,14 +121,14 @@ of this file. Read "Limits of these results" in the [README](README.md) before q
 
 ## Counts behind the rebuilt hard and expert tiers
 
-| | Claude Fable 5.2 | Claude Opus 5.5 |
-|---|---|---|
-| Hard cases right in all three runs (of 10) | 5 | 3 |
-| Expert cases right in all three runs (of 10) | 2 | 1 |
-| Hard questions right in all three runs (of 40) | 26 | 24 |
-| Expert questions right in all three runs (of 20) | 10 | 9 |
-| Share of answer fields right in hard cases (partial credit, not the score) | 96 | 92 |
-| Share of answer fields right in expert cases (partial credit, not the score) | 94 | 86 |
+| | Claude Opus 5.6 | Claude Fable 5.2 | Claude Opus 5.5 |
+|---|---|---|---|
+| Hard cases right in all three runs (of 10) | 6 | 5 | 3 |
+| Expert cases right in all three runs (of 10) | 2 | 2 | 1 |
+| Hard questions right in all three runs (of 40) | 28 | 26 | 24 |
+| Expert questions right in all three runs (of 20) | 13 | 10 | 9 |
+| Share of answer fields right in hard cases (partial credit, not the score) | 94 | 96 | 92 |
+| Share of answer fields right in expert cases (partial credit, not the score) | 95 | 94 | 86 |
 
 A case counts only when every deliverable is right in all three runs, so a case missed by one field counts as missed.
 
@@ -470,7 +509,8 @@ right in all three runs. The first run (15 November: overall 2, core 10) is in t
 ## Run details
 
 - Claude Fable 5.2 and Claude Opus 5.5: one blind solver per shard, extra-high reasoning effort; core tier one run (587 sampled items), hard and expert tiers three runs of 25 shards each. All 75 hard and expert transcripts of each model passed the audit.
-- Letters and advice answers: two independent judges with the same prompt (`docs/JUDGE_PROMPT.md`), Claude Fable 5.2 as judge of record and Claude Opus 5.5 as cross-check; both gave identical tier scores for both models on the rebuilt tiers.
+- Claude Opus 5.6: the same setup, one blind solver per shard, extra-high reasoning effort; hard and expert tiers three runs of 25 shards each (24 and 25 December 2026), core tier one run of 84 shards (25 December 2026) on set version 2026-12-19. All 75 hard and expert transcripts and all 84 core transcripts passed the audit. Letters and advice answers: Claude Fable 5.2 as judge of record and Claude Opus 5.6 itself as cross-check, with the same prompt. The two judges differ on one core corporate-tax advice answer, which the judge of record passed and the second judge did not: its core corporate-tax text score is 97 with the judge of record, as shown, and 96 with the second judge; no combined, tier or overall figure changes.
+- Letters and advice answers of Claude Fable 5.2 and Claude Opus 5.5: two independent judges with the same prompt (`docs/JUDGE_PROMPT.md`), Claude Fable 5.2 as judge of record and Claude Opus 5.5 as cross-check; both gave identical tier scores for both models on the rebuilt tiers.
 - Qwen 4 35B-A3B, 4-bit: unsloth's UD-Q4_K_XL GGUF with its F16 vision projector, served by llama.cpp's llama-server (build 12973) on one RTX 3090 Ti (24 GB; the experts of 25 of its 40 layers in system memory), driven by the agent loop in `runners/` with its loop guard; thinking off, temperature 0, seed 1; 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply. Core tier one run (4 and 5 December), hard and expert tiers one run (5 and 6 December); a second and third hard and expert run were stopped. Of its 67 core shards 52 finished, 7 stopped at the step limit and 8 were ended by the loop guard; of its 20 case shards 8 finished, 6 stopped at the step limit and 6 were ended by the loop guard. No text reply was cut. Both judges gave identical tier scores.
 - Inkling 2 Mini: two builds. Core tier (25 to 27 November): the published weights (mixed NVFP4 and MXFP8) served by vLLM on a rented GPU. Hard and expert tiers, first run: all 20 cases (3 to 8 December, paused from 4 to 6 December) and 28 of the 60 questions (3 and 4 December) from unsloth's UD-Q4_K_XL GGUF with its F16 vision projector, served by llama.cpp's llama-server (build 12949) on one RTX 3090 Ti (24 GB); the other 32 questions were answered on the rented GPU (27 November). Driven by the agent loop in `runners/` with its loop guard; reasoning set to "none" (its lowest setting, at which it still writes reasoning), temperature 1.0, seed 1 (seeds 2 and 3 in hard and expert runs two and three); 16,000 tokens a step, 120 steps per core shard, 200 per case shard, no limit on page images; text questions answered with the working written in the reply, one reply each. Of its 67 core shards 47 finished, 3 stopped at the step limit, 1 was ended by the loop guard and 16 ended after ten replies in a row without a tool call, every one of those replies at the token limit. Of the 20 case shards of its first run none finished: 18 ended after ten such replies and 2 stopped at the step limit. Text replies at the token limit: 84 of 369 in the core tier and 56 of 60 in the hard and expert tiers; for these the runner asks once for the answer in a short second request, which gave an answer for 37 and 12 of them, so 47 core items and 44 questions have no answer. Three case shards were cut off by the pause and restarted from clean copies; two of them were cut off again when the server ended a reply with nothing in it, and one of those a third time by a network outage, and each was restarted from a clean copy. Runs two and three (8 to 12 and 12 to 14 December): all 20 cases and all 60 questions of each from the same GGUF and server on the RTX 3090 Ti, up to three cases at a time. In run two three corporate-tax cases were cut off when the server's context was full and were restarted from clean copies, one of them twice (the last time alone); in run three none was cut off. Of the 20 case shards of run two 18 ended after ten replies in a row without a tool call, every one at the token limit, 1 stopped at the step limit and 1 ended after the same failing call ten times; of run three 17, none and 2, and 1 finished. The runner made its short second request for 48 and 56 of the 60 question replies, which gave an answer for 9 and 8 of them, so 39 and 48 questions have no answer.
 - For Inkling 2 Mini the two judges differ on one core Save memo, which the judge of record passed and the second judge did not: its core Save score is 35 with the judge of record, as shown, and 32 with the second judge, its overall Save score 7 and 6, and its overall 6.1 and 6.0 before rounding; no tier figure in the "All" rows changes.
@@ -490,7 +530,7 @@ right in all three runs. The first run (15 November: overall 2, core 10) is in t
 - Qwen 3.8 27B (second run), text replies cut before their answer: 55 of 369 in the core tier (12 at the 6,000-token limit, 41 with the stream ended, most after about 30 minutes, 2 stopped without an answer) and 79 of 180 in the three hard and expert runs (45 at the token limit, 34 with the stream ended). For these the runner asks once for the answer in a short second request; 4 of the 55 core answers were fully right, against 87 of the 314 complete ones.
 - For Qwen 3.8 27B's second run the two judges differ on one core Save memo, which the judge of record did not pass and the second judge did: its core Save score is 20 with the judge of record, as shown, and 23 with the second judge; no tier or overall figure changes.
 - 9 live paper-trading items in the core sample are not run yet and are left out of every score.
-- Core set version (19 December 2026): every core-tier figure above was run and graded on the core set as first frozen. Set version 2026-12-19 corrects two kinds of Hong Kong form item: the Form 2 items now show the code lists the form prints, and the BIR51 items accept both readings of box 115. One of these items is in the core sample. The figures are left as graded; the correction could change any overall score by at most 0.06 (see "Limits of these results" in the [README](README.md)).
+- Core set version (19 December 2026): every core-tier figure above except Claude Opus 5.6's was run and graded on the core set as first frozen. Set version 2026-12-19 corrects two kinds of Hong Kong form item: the Form 2 items now show the code lists the form prints, and the BIR51 items accept both readings of box 115. One of these items is in the core sample; Claude Opus 5.6 has it right. The other figures are left as graded; the correction could change any overall score by at most 0.06 (see "Limits of these results" in the [README](README.md)).
 
 ## First results on the pilot hard and expert tiers (15 November 2026)
 

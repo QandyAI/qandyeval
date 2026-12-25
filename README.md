@@ -9,26 +9,31 @@ covers five domains in nine jurisdictions, and every answer is graded against an
 It is built by [QANDY](https://qandy.ai), the company behind QANDY SAVE and the QANDY 2.0 model.
 Results are also shown at [qandy.ai/qandyeval](https://qandy.ai/qandyeval/).
 
-## Results (17 November 2026; Qwen 4 35B-A3B added 6 December 2026, Inkling 2 Mini 8 December 2026 and its second and third runs 14 December 2026, Muse Ember 1.1 9 December 2026, DeepSeek V4.1 Flash 11 December 2026 and its newer version 16 December 2026, Kimi K3.1 13 December 2026, GPT-6.3 Astra 14 December 2026, Muse Glimmer 1.5 30B 20 December 2026)
+## Results (17 November 2026; Qwen 4 35B-A3B added 6 December 2026, Inkling 2 Mini 8 December 2026 and its second and third runs 14 December 2026, Muse Ember 1.1 9 December 2026, DeepSeek V4.1 Flash 11 December 2026 and its newer version 16 December 2026, Kimi K3.1 13 December 2026, GPT-6.3 Astra 14 December 2026, Muse Glimmer 1.5 30B 20 December 2026, Claude Opus 5.6 25 December 2026)
 
 Overall score, 0 to 100. Higher is better.
 
-| Domain | Claude Fable 5.2 | Claude Opus 5.5 | Qwen 3.8 27B* | Qwen 4 35B-A3B, 4-bit† | Inkling 2 Mini‡ | Muse Ember 1.1§ | DeepSeek V4.1 Flash¶ | Kimi K3.1‖ | GPT-6.3 Astra# | Muse Glimmer 1.5 30B, 4-bit\*\* |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Personal tax | 52 | 50 | 4 | 3 | 3 | 10 | 6 | 29 | 65 | 4 |
-| Corporate tax & accounting | 58 | 42 | 4 | 4 | 4 | 21 | 20 | 38 | 42 | 6 |
-| Save | 35 | 34 | 4 | 6 | 7 | 8 | 15 | 20 | 34–49 | 9 |
-| Trading | 74 | 66 | 7 | 7 | 11 | 32 | 28 | 30 | 85 | 13 |
-| Insurance | 59 | 34 | 6 | 6 | 7 | 12 | 15 | 17 | 47 | 8 |
-| **Overall** | **56** | **45** | **5** | **5** | **6** | **16** | **17** | **27** | **55–58** | **7** |
+| Domain | Claude Opus 5.6 | Claude Fable 5.2 | Claude Opus 5.5 | Qwen 3.8 27B* | Qwen 4 35B-A3B, 4-bit† | Inkling 2 Mini‡ | Muse Ember 1.1§ | DeepSeek V4.1 Flash¶ | Kimi K3.1‖ | GPT-6.3 Astra# | Muse Glimmer 1.5 30B, 4-bit\*\* |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Personal tax | 44 | 52 | 50 | 4 | 3 | 3 | 10 | 6 | 29 | 65 | 4 |
+| Corporate tax & accounting | 75 | 58 | 42 | 4 | 4 | 4 | 21 | 20 | 38 | 42 | 6 |
+| Save | 55 | 35 | 34 | 4 | 6 | 7 | 8 | 15 | 20 | 34–49 | 9 |
+| Trading | 74 | 74 | 66 | 7 | 7 | 11 | 32 | 28 | 30 | 85 | 13 |
+| Insurance | 60 | 59 | 34 | 6 | 6 | 7 | 12 | 15 | 17 | 47 | 8 |
+| **Overall** | **62** | **56** | **45** | **5** | **5** | **6** | **16** | **17** | **27** | **55–58** | **7** |
 
 By tier:
 
-| Tier (weight) | Claude Fable 5.2 | Claude Opus 5.5 | Qwen 3.8 27B* | Qwen 4 35B-A3B, 4-bit† | Inkling 2 Mini‡ | Muse Ember 1.1§ | DeepSeek V4.1 Flash¶ | Kimi K3.1‖ | GPT-6.3 Astra# | Muse Glimmer 1.5 30B, 4-bit\*\* |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Core (20%) | 90 | 85 | 24 | 22 | 28 | 51 | 50 | 63 | 90 | 36 |
-| Hard (50%) | 56 | 42 | 0 | 1 | 1 | 10 | 9 | 21 | 51–57 | 0 |
-| Expert (30%) | 32 | 24 | 0 | 0 | 0 | 4 | 8 | 14 | 38 | 0 |
+| Tier (weight) | Claude Opus 5.6 | Claude Fable 5.2 | Claude Opus 5.5 | Qwen 3.8 27B* | Qwen 4 35B-A3B, 4-bit† | Inkling 2 Mini‡ | Muse Ember 1.1§ | DeepSeek V4.1 Flash¶ | Kimi K3.1‖ | GPT-6.3 Astra# | Muse Glimmer 1.5 30B, 4-bit\*\* |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Core (20%) | 93 | 90 | 85 | 24 | 22 | 28 | 51 | 50 | 63 | 90 | 36 |
+| Hard (50%) | 64 | 56 | 42 | 0 | 1 | 1 | 10 | 9 | 21 | 51–57 | 0 |
+| Expert (30%) | 38 | 32 | 24 | 0 | 0 | 0 | 4 | 8 | 14 | 38 | 0 |
+
+Claude Opus 5.6 was run on 24 and 25 December 2026 in the same way as the other two Claude models. Two things differ.
+The hard and expert cases were hardened on rules that Claude Fable 5.2 and Claude Opus 5.5 got wrong, not on its own
+errors, so part of its lead over them may come from that. And its core tier was run on set version 2026-12-19, in which
+one item of the sample is corrected (see the limits below).
 
 \* Qwen 3.8 27B has not been run on the rebuilt hard and expert tiers. Its figures are its core tier and its result on
 the pilot hard and expert tiers, where it had no item right in all three runs.
@@ -161,7 +166,7 @@ accounts, people, companies and reference numbers are simulated. Nothing is subm
 
 How each model was run for the results above:
 
-| | Claude Fable 5.2, Claude Opus 5.5 | Qwen 3.8 27B | Qwen 4 35B-A3B, 4-bit | Inkling 2 Mini | Muse Ember 1.1 | DeepSeek V4.1 Flash | Kimi K3.1 | GPT-6.3 Astra | Muse Glimmer 1.5 30B, 4-bit |
+| | Claude Opus 5.6, Claude Fable 5.2, Claude Opus 5.5 | Qwen 3.8 27B | Qwen 4 35B-A3B, 4-bit | Inkling 2 Mini | Muse Ember 1.1 | DeepSeek V4.1 Flash | Kimi K3.1 | GPT-6.3 Astra | Muse Glimmer 1.5 30B, 4-bit |
 |---|---|---|---|---|---|---|---|---|---|
 | Access | Agent with file and shell tools, extra-high reasoning effort | Hosted OpenAI-compatible API, driven by the agent loop in [`runners/`](runners/) | The UD-Q4_K_XL GGUF served by llama.cpp on one RTX 3090 Ti (24 GB), driven by the agent loop in [`runners/`](runners/) with its loop guard | Core tier: the published weights served by vLLM on a rented GPU. Hard and expert tiers: the UD-Q4_K_XL GGUF served by llama.cpp on one RTX 3090 Ti (24 GB) for the cases of all three runs, for 28 of the 60 questions of the first run (the other 32 were answered on the rented GPU) and for all questions of runs two and three. Driven by the agent loop in [`runners/`](runners/) with its loop guard | Meta's API (OpenAI-compatible), driven by the agent loop in [`runners/`](runners/) with its loop guard | A hosted OpenAI-compatible API (Morph), driven by the agent loop in [`runners/`](runners/) with its loop guard | A hosted OpenAI-compatible API (Morph), driven by the agent loop in [`runners/`](runners/) with its loop guard; agentic work sent one shard at a time, each request held back to the host's limit on input tokens a minute | Agent with its own file and shell tools in a cloud sandbox, extra-high reasoning effort; the simulated systems reached through a local relay | The INT4-Q4_K GGUF served by llama.cpp on one RTX 3090 Ti (24 GB), driven by the agent loop in [`runners/`](runners/) with its loop guard |
 | Limits | None beyond the run rules | 120 steps per core shard, 200 per case, 16,000 tokens a step, at most 4 page images per request (a limit of the service); reasoning off, because the service cannot cap it; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; thinking off; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; reasoning set to "none", its lowest setting, at which it still writes reasoning; temperature 1.0; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; the model's default reasoning (nothing was sent about it), which the API does not return; temperature 0; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; the model's default reasoning (nothing was sent about it); temperature 0; text questions answered with the working written in the reply | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; the model's default reasoning (nothing was sent about it); temperature 0; text questions answered with the working written in the reply | None beyond the run rules; whether they were kept was not audited | 120 steps per core shard, 200 per case, 16,000 tokens a step, no limit on page images; reasoning set to "low", the lowest setting its chat template allows (it cannot be switched off); temperature 0; text questions answered with the working written in the reply |
@@ -180,7 +185,12 @@ and the second judge did not, and one Insurance advice answer, which the second 
 not. Its core tier is 63 with the judge of record, as shown, and 62 with the second judge; its hard and expert tiers,
 its five domain scores and its overall of 27 are the same with both.
 
-This paragraph does not cover GPT-6.3 Astra: its transcripts were not audited and neither of these two judges marked
+For Claude Opus 5.6 the second judge was Claude Opus 5.6 itself, not Claude Opus 5.5 as in the other columns; the judge
+of record, Claude Fable 5.2, is the same. The two differ on one core advice answer in corporate tax, which the judge of
+record passed and the second judge did not, and every figure in the tables above is the same with both. All 84 of its
+core transcripts passed the audit as well.
+
+These two paragraphs do not cover GPT-6.3 Astra: its transcripts were not audited and neither of these two judges marked
 its work (see its note under the tables and the limits below).
 
 For Muse Glimmer 1.5 30B, whose letters and advice answers the second judge marked on 20 December 2026 and the judge of
@@ -194,17 +204,20 @@ figure in the tables above is the same with both.
   solvers, so a shard that broke the run rules would not have been found. Its letters and advice answers were marked by two passes of GPT-6.2
   Astra instead of the judge of record and the cross-check. Those two passes differ on one hard Save case, which alone
   moves its hard tier between 51 and 57 and its overall between 55 and 58. Claude Fable 5.2's 56 lies inside that
-  range, so these figures do not rank the two models. The frozen sets, the sample, the grading code for forms, system
+  range, and Claude Opus 5.6's 62 was marked by the judges of the other columns, not by those two passes, so these
+  figures do not rank GPT-6.3 Astra against either model. The frozen sets, the sample, the grading code for forms, system
   states and structured answers, the three runs and the scoring rules are those of the other columns.
-- **The hard and expert tiers are tuned against the two Claude models.** Their cases were hardened on rules that Claude
-  Opus 5.5 and Claude Fable 5.2 got wrong in earlier rounds, so they are harder for these two models than a set
-  written without looking at any model would be. The cases and questions measured here are on draws no run had seen.
+- **The hard and expert tiers are tuned against Claude Fable 5.2 and Claude Opus 5.5.** Their cases were hardened on
+  rules that these two models got wrong in earlier rounds, so they are harder for them than a set written without
+  looking at any model would be. The cases and questions measured here are on draws no run had seen. Claude Opus 5.6
+  took no part in that hardening, so the comparison with the two older models favours it to a degree we have not
+  measured.
 - **Small sample at the top.** Twenty cases decide 60% of the hard and expert tiers. One hard case is worth 3 points of
   the overall score, one expert case about 2. A case missed by a single field counts as missed.
 - **The core tier is one run per model.**
-- **Same-family effects.** The items were written with the help of a model from the same family as two of the models
-  tested, and the judge of record is one of the models tested. A second judge from a different model cross-checked
-  every verdict and reached identical tier scores.
+- **Same-family effects.** The items were written with the help of a model from the same family as three of the models
+  tested, and the judge of record is one of the models tested. A second judge cross-checked every verdict: Claude Opus
+  5.5, and for Claude Opus 5.6's answers Claude Opus 5.6 itself. For the Claude models it reached identical tier scores.
 - **Known limits of the keys.** Before the rebuilt tiers were frozen, every case and question key was audited again
   against official sources, and what the audit found was corrected or settled by changing the facts. What remains:
   nine Ontario accident-benefit rules behind one insurance question family were read at the official source on 9
@@ -215,12 +228,13 @@ figure in the tables above is the same with both.
   items ask for the form's codes but did not show the code lists that the real form prints beside its tick boxes; one
   of them is in the core sample. The Hong Kong profits-tax return (BIR51) items, none of them in the core sample, did
   not say whether box 115 counts the employer's MPF contributions. Set version 2026-12-19 shows the code lists and
-  accepts both readings of box 115. The published scores were run on the earlier version and are left as graded; the
-  correction could change any model's overall score by at most 0.06.
+  accepts both readings of box 115. Claude Opus 5.6's core tier was run on this version, and it has the one sampled
+  item right. The other published scores were run on the earlier version and are left as graded; the correction could
+  change any model's overall score by at most 0.06.
 - **One core-tier table is out of date.** A table of Hong Kong profits-tax return due dates in the core tier predates
   two circulars of July and October 2026. It is listed for correction; the core scores are left as graded.
 - **Qwen 3.8 27B was not run on the rebuilt hard and expert tiers.** Its hard and expert figures (0 and 0) are from the
-  pilot tiers, so its overall is not measured on the same hard and expert set as the two Claude models.
+  pilot tiers, so its overall is not measured on the same hard and expert set as the Claude models.
 - **The first results used a pilot set, and two of its keys were later found at fault.** A notice date in the expert
   Hong Kong shop claim was unsupported, which counted against Claude Fable 5.2; a VAT cut-off in the French year-end
   case was keyed on the wrong return, which counted in its favour. The rebuilt tiers correct both. See the end of
